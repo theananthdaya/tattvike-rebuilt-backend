@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - Teaching Schedule Calendar - Desktop Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .topic-event { cursor: move; }
+        .topic-event:hover { opacity: 0.8; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Desktop Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">Platform Teacher</p>
+            </div>
+            
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="home" class="w-5 h-5"></i><span>Dashboard</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="layers" class="w-5 h-5"></i><span>Subjects</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg"><i data-lucide="calendar" class="w-5 h-5"></i><span>Teaching Schedule</span></a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Teaching Schedule</h2>
+                        <p class="text-sm text-gray-500 mt-1">CBSE Grade 9 - Chemistry - Academic Year 2025-2026</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            Validate Schedule
+                        </button>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                            <i data-lucide="save" class="w-5 h-5"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Schedule Stats -->
+                <div class="flex gap-6 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-green-500 rounded"></span>
+                        <span class="text-gray-600">67 Topics Scheduled</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-blue-500 rounded"></span>
+                        <span class="text-gray-600">Exam Periods</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-yellow-500 rounded"></span>
+                        <span class="text-gray-600">Holidays</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Calendar View -->
+                <div class="bg-white rounded-lg card-shadow p-6">
+                    <!-- Calendar Controls -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <button class="p-2 hover:bg-gray-100 rounded"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                            <h3 class="text-lg font-semibold text-gray-900">September 2025</h3>
+                            <button class="p-2 hover:bg-gray-100 rounded"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 bg-blue-100 text-blue-700 rounded text-sm font-medium">Month</button>
+                            <button class="px-3 py-1 text-gray-600 rounded text-sm">Week</button>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <!-- Calendar Header -->
+                        <div class="grid grid-cols-7 bg-gray-50 border-b border-gray-200">
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Mon</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Tue</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Wed</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Thu</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Fri</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-500 border-r border-gray-200">Sat</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-500">Sun</div>
+                        </div>
+
+                        <!-- Calendar Body -->
+                        <div class="grid grid-cols-7">
+                            <!-- Week 1 -->
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-green-50">
+                                <div class="text-xs text-gray-600 mb-1">1</div>
+                                <div class="topic-event bg-blue-500 text-white text-xs p-1 rounded mb-1">Topic 1: Introduction</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-green-50">
+                                <div class="text-xs text-gray-600 mb-1">2</div>
+                                <div class="topic-event bg-blue-500 text-white text-xs p-1 rounded mb-1">Topic 2: Basics</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-green-50">
+                                <div class="text-xs text-gray-600 mb-1">3</div>
+                                <div class="topic-event bg-blue-500 text-white text-xs p-1 rounded mb-1">Topic 3: Advanced</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-green-50">
+                                <div class="text-xs text-gray-600 mb-1">4</div>
+                                <div class="topic-event bg-blue-500 text-white text-xs p-1 rounded mb-1">Topic 4: Concepts</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-green-50">
+                                <div class="text-xs text-gray-600 mb-1">5</div>
+                                <div class="topic-event bg-blue-500 text-white text-xs p-1 rounded mb-1">Topic 5: Practice</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-gray-50">
+                                <div class="text-xs text-gray-400 mb-1">6</div>
+                            </div>
+                            <div class="min-h-32 border-b border-gray-200 p-2 bg-gray-50">
+                                <div class="text-xs text-gray-400 mb-1">7</div>
+                            </div>
+                            
+                            <!-- Week 2 - Exam Period Highlighted -->
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-blue-100">
+                                <div class="text-xs text-gray-600 mb-1">8</div>
+                                <div class="text-xs font-medium text-blue-800">Term 1 Exam Starts</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-blue-100">
+                                <div class="text-xs text-gray-600 mb-1">9</div>
+                                <div class="text-xs font-medium text-blue-800">Term 1 Exam</div>
+                            </div>
+                            <div class="min-h-32 border-r border-b border-gray-200 p-2 bg-yellow-100">
+                                <div class="text-xs text-gray-600 mb-1">10</div>
+                                <div class="text-xs font-medium text-yellow-800">Holiday</div>
+                            </div>
+                            <!-- More days... -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Alert -->
+                <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-yellow-600 mt-0.5"></i>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-yellow-900 mb-1">Schedule Validation</h4>
+                            <ul class="text-sm text-yellow-800 space-y-1">
+                                <li>⚠️ Topic 15 overlaps with exam period - consider moving earlier</li>
+                                <li>✅ All topics scheduled</li>
+                                <li>✅ Sufficient exam preparation time</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

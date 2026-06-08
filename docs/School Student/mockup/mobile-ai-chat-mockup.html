@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile AI Revision Chat - Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .message-bubble { transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Section -->
+    <div class="gradient-bg text-white p-6 rounded-b-3xl mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <button class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h1 class="text-xl font-bold">AI Revision Chat</h1>
+                    <p class="text-blue-100 text-sm">Metals and Non-metals</p>
+                </div>
+            </div>
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </div>
+        </div>
+        
+        <!-- Context Badge -->
+        <div class="flex items-center gap-2">
+            <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
+                Exploring: Properties of Metals
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="px-4 pb-32">
+        <!-- AI Welcome Message -->
+        <div class="mb-4">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i data-lucide="bot" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <span class="text-xs text-gray-500">AI Assistant</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 card-shadow border border-gray-100">
+                <p class="text-sm text-gray-900 mb-2">
+                    <strong>Properties of Metals</strong> is a key concept in this topic. Let me explain it in detail...
+                </p>
+                <p class="text-sm text-gray-600 mb-3">
+                    This concept is fundamental to understanding the broader topic. It involves understanding the physical and chemical properties that distinguish metals from non-metals.
+                </p>
+                <p class="text-sm text-gray-900 mb-3">
+                    Here's an example to illustrate this concept:
+                </p>
+                <div class="bg-gray-50 rounded-lg p-3 border border-gray-200 mb-3">
+                    <p class="text-sm text-gray-700">
+                        1. First, we look at physical properties like conductivity<br>
+                        2. Then, we examine chemical properties like reactivity<br>
+                        3. Finally, we understand how these properties determine uses
+                    </p>
+                </div>
+                <p class="text-sm text-gray-600">
+                    I hope that helps! Let me know if you have questions about any specific aspect.
+                </p>
+            </div>
+            <div class="text-xs text-gray-500 mt-2">2 minutes ago</div>
+        </div>
+
+        <!-- User Question -->
+        <div class="mb-4">
+            <div class="flex items-center gap-2 mb-2 justify-end">
+                <span class="text-xs text-gray-500">You</span>
+                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                    <i data-lucide="user" class="w-4 h-4 text-gray-600"></i>
+                </div>
+            </div>
+            <div class="bg-blue-600 text-white rounded-2xl p-4 ml-8">
+                <p class="text-sm">
+                    Can you explain more about the conductivity of metals?
+                </p>
+            </div>
+            <div class="text-xs text-gray-500 mt-2 text-right mr-8">1 minute ago</div>
+        </div>
+
+        <!-- AI Response -->
+        <div class="mb-4">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i data-lucide="bot" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <span class="text-xs text-gray-500">AI Assistant</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 card-shadow border border-gray-100">
+                <p class="text-sm text-gray-900 mb-3">
+                    Great question! <strong>Electrical conductivity</strong> is one of the most important properties of metals.
+                </p>
+                <p class="text-sm text-gray-600 mb-3">
+                    Metals are excellent conductors of electricity because they have:
+                </p>
+                <ul class="text-sm text-gray-600 mb-3 space-y-1">
+                    <li>• Free electrons in their outer shells</li>
+                    <li>• A "sea of electrons" that can move freely</li>
+                    <li>• Metallic bonding that allows electron flow</li>
+                </ul>
+                <p class="text-sm text-gray-600">
+                    This is why metals like copper and aluminum are used in electrical wiring!
+                </p>
+            </div>
+            <div class="text-xs text-gray-500 mt-2">Just now</div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="mb-4">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    <i data-lucide="bot" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <span class="text-xs text-gray-500">AI Assistant</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 card-shadow border border-gray-100">
+                <div class="flex items-center gap-2">
+                    <div class="flex space-x-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                    </div>
+                    <span class="text-sm text-gray-500">AI is typing...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="fixed bottom-20 left-0 right-0 bg-white border-t border-gray-200 p-4">
+        <div class="flex gap-2 overflow-x-auto">
+            <button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-full text-xs font-medium whitespace-nowrap hover:bg-gray-200 transition-colors">
+                What is metallic bonding?
+            </button>
+            <button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-full text-xs font-medium whitespace-nowrap hover:bg-gray-200 transition-colors">
+                Give me examples
+            </button>
+            <button class="bg-gray-100 text-gray-700 px-3 py-2 rounded-full text-xs font-medium whitespace-nowrap hover:bg-gray-200 transition-colors">
+                Compare with non-metals
+            </button>
+        </div>
+    </div>
+
+    <!-- Input Section -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4">
+        <div class="flex items-center gap-3">
+            <div class="flex-1 relative">
+                <input 
+                    type="text" 
+                    placeholder="Ask a question about Properties of Metals..." 
+                    class="w-full bg-gray-100 rounded-2xl px-4 py-3 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
+                />
+                <button class="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <i data-lucide="mic" class="w-5 h-5 text-gray-500"></i>
+                </button>
+            </div>
+            <button class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                <i data-lucide="send" class="w-5 h-5 text-white"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html> 

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Topic Revision & Practice - Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .progress-bar { background: linear-gradient(90deg, #10b981 0%, #059669 100%); }
+        .action-card { transition: all 0.2s ease-in-out; }
+        .action-card:active { transform: scale(0.98); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Section -->
+    <div class="gradient-bg text-white p-6 rounded-b-3xl mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <button class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h1 class="text-xl font-bold">Linear Equations</h1>
+                    <p class="text-blue-100 text-sm">Algebra - Mathematics</p>
+                </div>
+            </div>
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </div>
+        </div>
+        
+        <!-- Topic Progress Summary -->
+        <div class="flex gap-4 mt-4">
+            <div class="flex-1 bg-white/20 rounded-lg p-3">
+                <div class="text-xs text-blue-100 mb-1">Topic Progress</div>
+                <div class="text-xl font-bold">100%</div>
+            </div>
+            <div class="flex-1 bg-white/20 rounded-lg p-3">
+                <div class="text-xs text-blue-100 mb-1">Time Spent</div>
+                <div class="text-xl font-bold">45m</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="px-4 pb-24">
+        <!-- Learning Status -->
+        <div class="bg-white rounded-2xl p-6 mb-6 card-shadow border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-gray-900">Learning Status</h2>
+                <div class="text-sm text-green-600 font-medium">Completed</div>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-900">Learn</span>
+                    </div>
+                    <span class="text-xs text-green-600 font-medium">Completed</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-900">Revise</span>
+                    </div>
+                    <span class="text-xs text-green-600 font-medium">Completed</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-900">Practice</span>
+                    </div>
+                    <span class="text-xs text-green-600 font-medium">Completed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="action-card bg-white rounded-2xl p-6 card-shadow border border-gray-100">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-3">
+                            <i data-lucide="book-open" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-gray-900 mb-1">Review Content</h3>
+                        <p class="text-xs text-gray-500 mb-3">Revisit the topic material</p>
+                        <button class="w-full bg-blue-600 text-white py-2 px-3 rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors">
+                            Start Review
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="action-card bg-white rounded-2xl p-6 card-shadow border border-gray-100">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
+                            <i data-lucide="target" class="w-6 h-6 text-orange-600"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-gray-900 mb-1">Practice Quiz</h3>
+                        <p class="text-xs text-gray-500 mb-3">Test your understanding</p>
+                        <button class="w-full bg-orange-500 text-white py-2 px-3 rounded-lg text-xs font-medium hover:bg-orange-600 transition-colors">
+                            Start Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Revision Assistant -->
+        <div class="bg-white rounded-2xl p-6 mb-6 card-shadow border border-gray-100">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                    <i data-lucide="bot" class="w-5 h-5 text-purple-600"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900">AI Revision Assistant</h2>
+                    <p class="text-sm text-gray-500">Get personalized help with this topic</p>
+                </div>
+            </div>
+            
+            <div class="space-y-3 mb-4">
+                <button class="w-full flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200 hover:bg-purple-100 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="help-circle" class="w-5 h-5 text-purple-600"></i>
+                        <span class="text-sm font-medium text-gray-900">Ask a Question</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-purple-600"></i>
+                </button>
+                
+                <button class="w-full flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200 hover:bg-purple-100 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="lightbulb" class="w-5 h-5 text-purple-600"></i>
+                        <span class="text-sm font-medium text-gray-900">Get Explanation</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-purple-600"></i>
+                </button>
+                
+                <button class="w-full flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200 hover:bg-purple-100 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="list-checks" class="w-5 h-5 text-purple-600"></i>
+                        <span class="text-sm font-medium text-gray-900">Practice Problems</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-purple-600"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-2xl p-6 mb-6 card-shadow border border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h2>
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">Completed Practice Quiz</p>
+                        <p class="text-xs text-gray-500">Score: 8/10 • 2 hours ago</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">Reviewed Topic Content</p>
+                        <p class="text-xs text-gray-500">Time spent: 15 minutes • 1 day ago</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-purple-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">Asked AI Assistant</p>
+                        <p class="text-xs text-gray-500">"How to solve quadratic equations" • 2 days ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Concepts -->
+        <div class="bg-white rounded-2xl p-6 mb-6 card-shadow border border-gray-100">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Key Concepts</h2>
+            
+            <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span class="text-xs font-bold text-blue-600">1</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Linear Equation Form</p>
+                        <p class="text-xs text-gray-600">ax + b = 0, where a ≠ 0</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span class="text-xs font-bold text-blue-600">2</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Solution Method</p>
+                        <p class="text-xs text-gray-600">Isolate variable x by performing inverse operations</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span class="text-xs font-bold text-blue-600">3</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Verification</p>
+                        <p class="text-xs text-gray-600">Substitute solution back into original equation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-6 mb-6 border border-blue-200">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <i data-lucide="arrow-right" class="w-5 h-5 text-blue-600"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900">Next Steps</h2>
+                    <p class="text-sm text-gray-500">Continue your learning journey</p>
+                </div>
+            </div>
+            
+            <div class="space-y-3">
+                <button class="w-full flex items-center justify-between p-3 bg-white rounded-lg border border-blue-200 hover:bg-blue-50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="greater-than" class="w-5 h-5 text-blue-600"></i>
+                        <span class="text-sm font-medium text-gray-900">Move to Inequalities</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-blue-600"></i>
+                </button>
+                
+                <button class="w-full flex items-center justify-between p-3 bg-white rounded-lg border border-blue-200 hover:bg-blue-50 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="target" class="w-5 h-5 text-blue-600"></i>
+                        <span class="text-sm font-medium text-gray-900">Take Advanced Quiz</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-blue-600"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-2 py-2 shadow-lg">
+        <div class="flex justify-around items-center">
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100">
+                <i data-lucide="home" class="w-5 h-5 mb-1"></i>
+                <span>Home</span>
+            </button>
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg bg-blue-600 text-white">
+                <i data-lucide="book-open" class="w-5 h-5 mb-1"></i>
+                <span>Subjects</span>
+            </button>
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100">
+                <i data-lucide="graduation-cap" class="w-5 h-5 mb-1"></i>
+                <span>Exams</span>
+            </button>
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100">
+                <i data-lucide="calendar" class="w-5 h-5 mb-1"></i>
+                <span>Schedule</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html> 

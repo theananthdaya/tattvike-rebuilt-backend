@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard mock – Tattvik</title>
+  <style>
+    /* Tattvik: background sampled from logo JPEG – diagonal gradient + vignette */
+    :root {
+      --tattvik-bg-tl: #173f8f; /* top-left */
+      --tattvik-bg-tr: #182171; /* top-right */
+      --tattvik-bg-bl: #182271; /* bottom-left */
+      --tattvik-bg-br: #180759; /* bottom-right */
+      --text-on-dark: #FFFFFF;
+      --text-muted-on-dark: #B8BCE0;
+      --bg: #FFFFFF;
+      --border: #E5E7EB;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --accent: #173f8f;
+    }
+
+    /* Reusable logo-style background (diagonal gradient + vignette) */
+    .tattvik-bg {
+      background:
+        radial-gradient(
+          circle at 50% 45%,
+          rgba(0,0,0,0) 0%,
+          rgba(0,0,0,0) 55%,
+          rgba(0,0,0,0.55) 100%
+        ),
+        linear-gradient(
+          135deg,
+          var(--tattvik-bg-tl) 0%,
+          var(--tattvik-bg-tr) 38%,
+          var(--tattvik-bg-br) 100%
+        );
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar – logo background (sampled colors + vignette) */
+    .sidebar {
+      width: 16rem;
+      color: var(--text-on-dark);
+      padding: 1.25rem 1rem;
+      flex-shrink: 0;
+    }
+    .sidebar-logo-wrap {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sidebar-logo-wrap img {
+      height: 2.25rem;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      color: var(--text-muted-on-dark);
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.25rem;
+      font-size: 0.9375rem;
+    }
+    .sidebar-nav a:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-on-dark);
+    }
+    .sidebar-nav a.active {
+      background: rgba(255,255,255,0.12);
+      color: var(--text-on-dark);
+      font-weight: 500;
+    }
+    .sidebar-nav a svg { flex-shrink: 0; opacity: 0.9; }
+
+    /* Main – white */
+    .main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--bg);
+    }
+
+    /* Welcome strip – logo background (sampled colors + vignette) */
+    .welcome-strip {
+      color: var(--text-on-dark);
+      padding: 1.5rem 2rem;
+      border-radius: 0 0 1.5rem 1.5rem;
+      margin: -2rem -2rem 2rem -2rem;
+    }
+    .welcome-strip h1 { margin: 0; font-size: 1.75rem; font-weight: 700; }
+    .welcome-strip p { margin: 0.25rem 0 0; color: var(--text-muted-on-dark); font-size: 0.95rem; }
+    .btn-converse {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 0.5rem;
+      color: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-converse:hover { background: rgba(255,255,255,0.25); }
+
+    .section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--text); }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .btn-link {
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; color: var(--text); }
+    .card .value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+    .card .bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-top: 0.75rem;
+      overflow: hidden;
+    }
+    .card .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      width: 65%;
+    }
+
+    .rec-cards { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+    .rec-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .rec-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .rec-card .icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.5rem;
+      background: rgba(39, 44, 106, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .rec-card .title { font-weight: 600; margin-bottom: 0.25rem; color: var(--text); }
+    .rec-card .desc { font-size: 0.875rem; color: var(--text-muted); }
+
+    .activity-list { list-style: none; padding: 0; margin: 0; }
+    .activity-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .activity-list li:last-child { border-bottom: none; }
+    .activity-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar tattvik-bg">
+      <div class="sidebar-logo-wrap">
+        <img src="tattvik-logo.png" alt="Tattvik" />
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Subjects
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M12 11v6"/><path d="M9 14h6"/></svg>
+          Assessments
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Schedule
+        </a>
+        <a href="#">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          Settings
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="welcome-strip tattvik-bg">
+        <h1>Welcome, Student</h1>
+        <p>Track your progress and start learning</p>
+        <button type="button" class="btn-converse">✨ Converse</button>
+      </div>
+
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">Subject Progress</h2>
+          <a href="#" class="btn-link">All Subjects →</a>
+        </div>
+        <div class="cards-row">
+          <div class="card">
+            <h3>Mathematics</h3>
+            <div class="value">68%</div>
+            <div class="bar"><div class="bar-fill" style="width: 68%;"></div></div>
+          </div>
+          <div class="card">
+            <h3>Physics</h3>
+            <div class="value">45%</div>
+            <div class="bar"><div class="bar-fill" style="width: 45%;"></div></div>
+          </div>
+          <div class="card">
+            <h3>Chemistry</h3>
+            <div class="value">82%</div>
+            <div class="bar"><div class="bar-fill" style="width: 82%;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2 class="section-title">Upcoming Exam Progress</h2>
+          <a href="#" class="btn-link">All Exams →</a>
+        </div>
+        <div class="cards-row">
+          <div class="card">
+            <h3>Board Exam – Math</h3>
+            <div class="value">72%</div>
+            <div class="bar"><div class="bar-fill" style="width: 72%;"></div></div>
+          </div>
+          <div class="card">
+            <h3>Physics Unit Test</h3>
+            <div class="value">55%</div>
+            <div class="bar"><div class="bar-fill" style="width: 55%;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Smart Learning Recommendations</h2>
+        <div class="rec-cards">
+          <div class="rec-card">
+            <div class="icon">🎯</div>
+            <div>
+              <div class="title">Complete Algebra revision</div>
+              <div class="desc">Focus on quadratic equations before the unit test</div>
+            </div>
+          </div>
+          <div class="rec-card">
+            <div class="icon">📚</div>
+            <div>
+              <div class="title">Catch up on Physics Ch. 5</div>
+              <div class="desc">You’re 2 topics behind the class schedule</div>
+            </div>
+          </div>
+          <div class="rec-card">
+            <div class="icon">⚡</div>
+            <div>
+              <div class="title">Practice Chemistry problems</div>
+              <div class="desc">15 practice questions ready for you</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Recent Activity</h2>
+        <ul class="activity-list">
+          <li><span class="activity-dot"></span> Revised Algebra – Linear equations</li>
+          <li><span class="activity-dot"></span> Completed Physics quiz – 8/10</li>
+          <li><span class="activity-dot"></span> Started Chemistry Ch. 6</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

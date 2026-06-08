@@ -1,0 +1,66 @@
+---
+description: Supabase SDK usage in repositories; no inline SQL. Use when writing or editing repository implementations, Supabase queries, or data access layer.
+alwaysApply: false
+---
+
+# Supabase Patterns
+
+Use the Supabase SDK only; never inline SQL. For layer structure and error-handling conventions see **architecture-patterns**. For types see **type-safety-guidelines**.
+
+## Basic Query Pattern
+```typescript
+async getItemById(itemId: string): Promise<ItemType | undefined> {
+  try {
+    const { data, error } = await supabase
+      .from('table_name')
+      .select('*')
+      .eq('id', itemId)
+      .single();
+    if (error) {
+      console.error('[Repository] Error retrieving item:', error);
+      return undefined;
+    }
+    return data as ItemType;
+  } catch (error) {
+    console.error('[Repository] Error retrieving item:', error);
+    return undefined;
+  }
+}
+```
+
+## List Query Pattern
+```typescript
+async getItemsByFilter(filterId: string): Promise<ItemType[]> {
+  try {
+    const { data, error } = await supabase
+      .from('table_name')
+      .select('*')
+      .eq('filter_column', filterId)
+      .order('created_at', { ascending: false });
+    if (error) {
+      console.error('[Repository] Error retrieving items:', error);
+      return [];
+    }
+    return data as ItemType[];
+  } catch (error) {
+    console.error('[Repository] Error retrieving items:', error);
+    return [];
+  }
+}
+```
+
+## Complex Join Pattern
+For multi-step relationships (e.g. exam → school_grade_subject → board_grade_subject), fetch in sequence and assemble. See **exam-data-relationships** for the exam/subject chain.
+
+## Error Handling
+- Use try-catch; check both `error` and missing `data`
+- Log with context; return `undefined` or empty arrays for not found
+
+## Query Options
+- `.select('*')` or `.select('id, name')`; `.order()`; `.limit()`; `.in()` for multiple values
+
+## Type Safety
+- Cast results to types from [src/lib/types/dataModels.ts](mdc:src/lib/types/dataModels.ts): `data as ItemType`
+
+## Example
+[ExamRepositoryImpl.ts](mdc:src/repositories/implementations/ExamRepositoryImpl.ts)

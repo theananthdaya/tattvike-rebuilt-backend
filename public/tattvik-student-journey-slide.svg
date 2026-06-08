@@ -1,0 +1,98 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="80" y1="60" x2="1840" y2="1020" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D1F57"/>
+      <stop offset="0.55" stop-color="#272C6A"/>
+      <stop offset="1" stop-color="#1E245C"/>
+    </linearGradient>
+    <linearGradient id="mainFlow" x1="180" y1="380" x2="1740" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9D4EDD"/>
+      <stop offset="1" stop-color="#00CED1"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#8AD7E0"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#BA96F3"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bgGradient)"/>
+  <circle cx="1650" cy="170" r="190" fill="#00CED1" fill-opacity="0.10"/>
+  <circle cx="250" cy="900" r="240" fill="#9D4EDD" fill-opacity="0.11"/>
+
+  <text x="100" y="98" fill="#FFFFFF" font-size="52" font-family="Arial, sans-serif" font-weight="700">Tattvik Student Journey (High-Level Diagram)</text>
+  <text x="100" y="142" fill="#C7CCEC" font-size="26" font-family="Arial, sans-serif">Daily AI plan -> Topic mastery -> Exam readiness, with guided support at every step</text>
+
+  <rect x="80" y="186" width="1760" height="86" rx="18" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <text x="120" y="238" fill="#FFFFFF" font-size="30" font-family="Arial, sans-serif" font-weight="600">Main Learning Flow</text>
+
+  <line x1="180" y1="380" x2="1740" y2="380" stroke="url(#mainFlow)" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="120" y="430" width="270" height="168" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+    <text x="148" y="478" fill="#1D1F57" font-size="28" font-family="Arial, sans-serif" font-weight="700">1. Login + Greet</text>
+    <text x="148" y="512" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">Student logs in</text>
+    <text x="148" y="540" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">AI greets and starts day</text>
+    <circle cx="255" cy="380" r="23" fill="#9D4EDD"/>
+  </g>
+
+  <g>
+    <rect x="430" y="220" width="300" height="180" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+    <text x="458" y="268" fill="#1D1F57" font-size="28" font-family="Arial, sans-serif" font-weight="700">2. Daily AI Plan</text>
+    <text x="458" y="302" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">Recommendations from:</text>
+    <text x="458" y="330" fill="#3A3F78" font-size="20" font-family="Arial, sans-serif">activity, progress, performance,</text>
+    <text x="458" y="356" fill="#3A3F78" font-size="20" font-family="Arial, sans-serif">teaching + exam schedules</text>
+    <circle cx="580" cy="380" r="23" fill="#A26DE6"/>
+  </g>
+
+  <g>
+    <rect x="770" y="430" width="300" height="168" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+    <text x="798" y="478" fill="#1D1F57" font-size="28" font-family="Arial, sans-serif" font-weight="700">3. Topic Learning</text>
+    <text x="798" y="512" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">Follow plan or choose</text>
+    <text x="798" y="540" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">another subject/topic</text>
+    <circle cx="920" cy="380" r="23" fill="#8D8DE0"/>
+  </g>
+
+  <g>
+    <rect x="1110" y="220" width="310" height="180" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+    <text x="1138" y="268" fill="#1D1F57" font-size="28" font-family="Arial, sans-serif" font-weight="700">4. Concept Mastery</text>
+    <text x="1138" y="302" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">Concepts + examples + visuals</text>
+    <text x="1138" y="330" fill="#3A3F78" font-size="20" font-family="Arial, sans-serif">text/audio + native language</text>
+    <text x="1138" y="356" fill="#3A3F78" font-size="20" font-family="Arial, sans-serif">check understanding + reteach</text>
+    <circle cx="1265" cy="380" r="23" fill="#6FA4DE"/>
+  </g>
+
+  <g>
+    <rect x="1460" y="430" width="320" height="168" rx="18" fill="#FFFFFF" fill-opacity="0.96"/>
+    <text x="1488" y="478" fill="#1D1F57" font-size="28" font-family="Arial, sans-serif" font-weight="700">5. Exam Ready</text>
+    <text x="1488" y="512" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">Prioritized exam revision</text>
+    <text x="1488" y="540" fill="#3A3F78" font-size="21" font-family="Arial, sans-serif">and simulated papers</text>
+    <circle cx="1620" cy="380" r="23" fill="#00CED1"/>
+  </g>
+
+  <rect x="130" y="650" width="810" height="290" rx="22" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <text x="165" y="700" fill="#FFFFFF" font-size="30" font-family="Arial, sans-serif" font-weight="700">Topic Mastery Loop</text>
+  <text x="165" y="740" fill="#CDD2ED" font-size="22" font-family="Arial, sans-serif">Learn concept -> Check understanding -> Quiz with new questions -> Feedback -> Relearn if needed</text>
+  <path d="M220 800 C380 740, 590 740, 750 800" stroke="#BA96F3" stroke-width="5" fill="none" marker-end="url(#arrowPurple)"/>
+  <path d="M750 838 C590 900, 380 900, 220 838" stroke="#BA96F3" stroke-width="5" fill="none" marker-end="url(#arrowPurple)"/>
+  <path d="M790 770 L860 820 L790 870 L720 820 Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <text x="745" y="812" fill="#1D1F57" font-size="17" font-family="Arial, sans-serif" font-weight="700">Pass 2</text>
+  <text x="742" y="834" fill="#1D1F57" font-size="17" font-family="Arial, sans-serif" font-weight="700">attempts?</text>
+  <line x1="860" y1="820" x2="935" y2="820" stroke="#BA96F3" stroke-width="4" marker-end="url(#arrowPurple)"/>
+  <text x="870" y="806" fill="#D8C5F9" font-size="18" font-family="Arial, sans-serif">Yes -> Topic mastered</text>
+
+  <rect x="980" y="650" width="810" height="290" rx="22" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <text x="1015" y="700" fill="#FFFFFF" font-size="30" font-family="Arial, sans-serif" font-weight="700">Exam Readiness Loop</text>
+  <text x="1015" y="740" fill="#CDD2ED" font-size="22" font-family="Arial, sans-serif">Select exam topics -> Guided revision -> Practice exams (real pattern + duration) -> Feedback</text>
+  <path d="M1070 800 C1240 740, 1500 740, 1660 800" stroke="#7DD0DD" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1660 838 C1500 900, 1240 900, 1070 838" stroke="#7DD0DD" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1650 770 L1720 820 L1650 870 L1580 820 Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <text x="1605" y="812" fill="#1D1F57" font-size="17" font-family="Arial, sans-serif" font-weight="700">Pass 2</text>
+  <text x="1598" y="834" fill="#1D1F57" font-size="17" font-family="Arial, sans-serif" font-weight="700">simulations?</text>
+  <line x1="1720" y1="820" x2="1780" y2="820" stroke="#7DD0DD" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="1700" y="806" fill="#BEEBF0" font-size="18" font-family="Arial, sans-serif">Yes -> Exam ready</text>
+
+  <rect x="80" y="970" width="1760" height="72" rx="16" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.24"/>
+  <text x="120" y="1016" fill="#FFFFFF" font-size="27" font-family="Arial, sans-serif" font-weight="600">Parallel Support Lane: General Chat for homework, research, and guided help (learning-first, not one-shot answer dumping)</text>
+</svg>

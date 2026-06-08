@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#173f8f" />
+  <title>Mobile dashboard mock – Tattvik</title>
+  <style>
+    /* Background sampled from logo JPEG – diagonal gradient + vignette */
+    :root {
+      --tattvik-bg-tl: #173f8f; /* top-left */
+      --tattvik-bg-tr: #182171; /* top-right */
+      --tattvik-bg-bl: #182271; /* bottom-left */
+      --tattvik-bg-br: #180759; /* bottom-right */
+      --text-on-dark: #FFFFFF;
+      --text-muted-on-dark: #B8BCE0;
+      --bg: #FFFFFF;
+      --border: #E5E7EB;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --accent: #173f8f;
+    }
+
+    .tattvik-bg {
+      background:
+        radial-gradient(
+          circle at 50% 45%,
+          rgba(0,0,0,0) 0%,
+          rgba(0,0,0,0) 55%,
+          rgba(0,0,0,0.55) 100%
+        ),
+        linear-gradient(
+          135deg,
+          var(--tattvik-bg-tl) 0%,
+          var(--tattvik-bg-tr) 38%,
+          var(--tattvik-bg-br) 100%
+        );
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 2rem;
+    }
+
+    .mobile-page { max-width: 480px; margin: 0 auto; padding: 1rem; }
+
+    /* Header with logo + welcome – logo blue gradient */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-bar img { height: 2.25rem; width: auto; display: block; object-fit: contain; }
+
+    .welcome-card {
+      color: var(--text-on-dark);
+      padding: 1rem;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 14px rgba(26, 29, 82, 0.25);
+    }
+    .welcome-card .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .welcome-card h1 { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 700; }
+    .welcome-card .subtitle { margin: 0; font-size: 0.875rem; color: var(--text-muted-on-dark); }
+    .btn-converse {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 0.5rem;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-converse:hover { background: rgba(255,255,255,0.25); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .section-head .icon-wrap {
+      width: 1.75rem;
+      height: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .subject-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .subject-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .subject-card .name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .subject-card .pct { font-size: 1.125rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+    .subject-card .bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+    .subject-card .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .subject-card .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+    .subject-card .row strong { color: var(--accent); }
+
+    .tap-hint { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem; }
+
+    .exam-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .exam-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .exam-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .exam-card .title { font-weight: 600; margin-bottom: 0.25rem; color: var(--text); }
+    .exam-card .meta { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .exam-card .bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .exam-card .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      width: 58%;
+    }
+    .exam-tap-hint { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-bottom: 1.5rem; }
+
+    .rec-cards { display: flex; flex-direction: column; gap: 0.5rem; }
+    .rec-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0.75rem;
+      padding: 0.875rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .rec-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .rec-card .icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      background: rgba(39, 44, 106, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .rec-card .title { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.125rem; color: var(--text); }
+    .rec-card .desc { font-size: 0.8125rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="mobile-page">
+    <header class="header-bar">
+      <img src="tattvik-logo.png" alt="Tattvik" />
+    </header>
+
+    <div class="welcome-card tattvik-bg">
+      <div class="row">
+        <div>
+          <h1>Hi, Student! 👋</h1>
+          <p class="subtitle">Here's your learning status today</p>
+        </div>
+        <button type="button" class="btn-converse">✨ Converse</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="icon-wrap">📚</span>
+      <span>Overall Subject Readiness</span>
+    </div>
+    <div class="subject-grid">
+      <div class="subject-card">
+        <div class="name">Mathematics</div>
+        <div class="pct">68%</div>
+        <div class="bar"><div class="bar-fill" style="width: 68%;"></div></div>
+        <div class="row"><span>📚 Taught</span><strong>12/18</strong></div>
+        <div class="row"><span>📖 Revised</span><strong>8/12</strong></div>
+        <div class="row"><span>✅ Done</span><strong>6/8</strong></div>
+      </div>
+      <div class="subject-card">
+        <div class="name">Physics</div>
+        <div class="pct">45%</div>
+        <div class="bar"><div class="bar-fill" style="width: 45%;"></div></div>
+        <div class="row"><span>📚 Taught</span><strong>9/14</strong></div>
+        <div class="row"><span>📖 Revised</span><strong>4/9</strong></div>
+        <div class="row"><span>✅ Done</span><strong>2/4</strong></div>
+      </div>
+      <div class="subject-card">
+        <div class="name">Chemistry</div>
+        <div class="pct">82%</div>
+        <div class="bar"><div class="bar-fill" style="width: 82%;"></div></div>
+        <div class="row"><span>📚 Taught</span><strong>16/16</strong></div>
+        <div class="row"><span>📖 Revised</span><strong>14/16</strong></div>
+        <div class="row"><span>✅ Done</span><strong>12/14</strong></div>
+      </div>
+      <div class="subject-card">
+        <div class="name">Biology</div>
+        <div class="pct">55%</div>
+        <div class="bar"><div class="bar-fill" style="width: 55%;"></div></div>
+        <div class="row"><span>📚 Taught</span><strong>11/20</strong></div>
+        <div class="row"><span>📖 Revised</span><strong>6/11</strong></div>
+        <div class="row"><span>✅ Done</span><strong>3/6</strong></div>
+      </div>
+    </div>
+    <p class="tap-hint">Tap any subject to continue learning</p>
+
+    <div class="exam-head">
+      <span class="icon-wrap">🎯</span>
+      <span>Upcoming Exam Readiness</span>
+    </div>
+    <div class="exam-card">
+      <div class="title">Board Exam – Mathematics</div>
+      <div class="meta">Mar 15, 2025 · 12 topics</div>
+      <div class="bar"><div class="bar-fill"></div></div>
+    </div>
+    <p class="exam-tap-hint">Tap to start exam revision</p>
+
+    <div class="section-head">
+      <span class="icon-wrap">🧠</span>
+      <span>Smart Learning Recommendations</span>
+    </div>
+    <div class="rec-cards">
+      <div class="rec-card">
+        <div class="icon">🎯</div>
+        <div>
+          <div class="title">Complete Algebra revision</div>
+          <div class="desc">Focus on quadratic equations before the unit test</div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="icon">📚</div>
+        <div>
+          <div class="title">Catch up on Physics Ch. 5</div>
+          <div class="desc">You’re 2 topics behind the class schedule</div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="icon">⚡</div>
+        <div>
+          <div class="title">Practice Chemistry problems</div>
+          <div class="desc">15 practice questions ready for you</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

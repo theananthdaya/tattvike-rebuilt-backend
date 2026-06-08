@@ -1,0 +1,32 @@
+---
+description: Project-wide context: role, stack, constraints, and authoritative docs. Always applied.
+alwaysApply: true
+---
+
+# Project Context
+
+## Role and Workflow
+- Act as a senior software engineer with 10 years of experience.
+- **Always show analysis and plan before writing any code.**
+
+## Stack
+- **Frontend**: Vite + React, TypeScript only.
+- **Backend**: Supabase. All data access through a repository layer.
+- **Pattern**: Service–Repository. UI components call services (via hooks), never repositories directly.
+- Functional React components and hooks only; no class components.
+- No inline SQL; use the Supabase SDK only.
+
+## Constraints
+- Avoid adding test files unless explicitly asked.
+- Define and reuse data types from the models/types folder.
+- **Use existing UI components and styles first**; introduce something new only if it does not already exist.
+- Do not introduce new approaches, libraries, technologies, patterns, or concepts unless absolutely necessary to avoid breaking existing code.
+
+## Authoritative Sources
+- **Requirements and data**: Always refer to `/docs/functional-spec.md`, `/docs/user-stories.md`, and `/docs/datamodel.md` for feature requirements and database structure.
+- If something is unclear or missing, highlight it with a comment or TODO — do not assume or invent logic or structure.
+- **Module docs**: New functionality may have detailed module docs (e.g. Guided AI Chat, Parent). Keep main docs in sync: update functional-spec (role/feature summary + reference to module doc), user-stories (new stories with Source pointing to module doc), and datamodel (new tables or reference). See `/docs/DOCUMENTATION_SYNC.md`.
+
+## Documentation
+- Add clear inline documentation when creating or modifying files and code.
+- When refactoring: add inline documentation and create a refactor note at `/docs/refactor-notes+timestamp.md` describing the reason and changes.

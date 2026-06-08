@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - Question Bank (Desktop)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Responsive Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Logo/Brand -->
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">Platform Teacher</p>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <span>Subject Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            <span>Question Bank</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                            <span>AI Training</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Dr. Sarah Math</p>
+                        <p class="text-xs text-gray-500">Platform Teacher</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Question Bank Management</h1>
+                        <p class="text-sm text-gray-600 mt-1">Create and manage practice and exam questions by subject</p>
+                    </div>
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Add Question
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <div class="max-w-7xl mx-auto space-y-6">
+                    <!-- Overview Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Total Questions</p>
+                                    <p class="text-2xl font-bold text-gray-900">1,247</p>
+                                </div>
+                                <div class="p-3 bg-purple-100 rounded-lg">
+                                    <i data-lucide="help-circle" class="w-6 h-6 text-purple-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Needs Review</p>
+                                    <p class="text-2xl font-bold text-gray-900">23</p>
+                                </div>
+                                <div class="p-3 bg-orange-100 rounded-lg">
+                                    <i data-lucide="alert-circle" class="w-6 h-6 text-orange-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">By Subject</p>
+                                    <p class="text-2xl font-bold text-gray-900">8</p>
+                                </div>
+                                <div class="p-3 bg-blue-100 rounded-lg">
+                                    <i data-lucide="book-open" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">By Topic</p>
+                                    <p class="text-2xl font-bold text-gray-900">156</p>
+                                </div>
+                                <div class="p-3 bg-green-100 rounded-lg">
+                                    <i data-lucide="target" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subject Selection & Filters -->
+                    <div class="bg-white rounded-lg card-shadow p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Subject</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                    <option>All Subjects</option>
+                                    <option>Mathematics</option>
+                                    <option>Science</option>
+                                    <option>English</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Question Type</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                    <option>All Types</option>
+                                    <option>MCQ</option>
+                                    <option>Text</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Marks</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                    <option>All Marks</option>
+                                    <option>1 Mark</option>
+                                    <option>2 Marks</option>
+                                    <option>5 Marks</option>
+                                    <option>10 Marks</option>
+                                    <option>15 Marks</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 flex items-center gap-2">
+                                    <i data-lucide="search" class="w-4 h-4"></i>
+                                    Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Questions List -->
+                    <div class="bg-white rounded-lg card-shadow">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-lg font-semibold text-gray-900">Questions</h2>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm text-gray-600">Showing 1-10 of 1,247</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Question 1 -->
+                            <div class="border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">2 Marks</span>
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">MCQ</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Mathematics</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gray-900 mb-2">Question 1</h3>
+                                        <p class="text-sm text-gray-700 leading-relaxed">
+                                            Solve for x: 5x + 12 = 32
+                                        </p>
+                                        <div class="flex items-center gap-2 flex-wrap mt-2">
+                                            <span class="text-xs text-gray-600">Topics:</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Linear Equations</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Basic Algebra</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                            <i data-lucide="edit" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-3">
+                                    <p class="text-xs font-medium text-gray-700 mb-2">Options:</p>
+                                    <ul class="space-y-1 text-sm text-gray-600">
+                                        <li>A) x = 4</li>
+                                        <li>B) x = 5</li>
+                                        <li>C) x = 6</li>
+                                        <li>D) x = 7</li>
+                                    </ul>
+                                    <p class="text-xs text-green-600 mt-2">Correct Answer: A</p>
+                                </div>
+                            </div>
+
+                            <!-- Question 2 -->
+                            <div class="border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">5 Marks</span>
+                                            <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Text</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Mathematics</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gray-900 mb-2">Question 2</h3>
+                                        <p class="text-sm text-gray-700 leading-relaxed">
+                                            A rectangle has a length that is 3 more than twice its width. If the perimeter is 30 units, find the width.
+                                        </p>
+                                        <div class="flex items-center gap-2 flex-wrap mt-2">
+                                            <span class="text-xs text-gray-600">Topics:</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Linear Equations</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Word Problems</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Geometry</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                            <i data-lucide="edit" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-3">
+                                    <p class="text-xs font-medium text-gray-700 mb-2">Sample Answer:</p>
+                                    <p class="text-sm text-gray-600">
+                                        Let width = w, then length = 2w + 3. Perimeter = 2(w + 2w + 3) = 30. Solving gives w = 4 units.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Question 3 -->
+                            <div class="border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">1 Mark</span>
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">MCQ</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Mathematics</span>
+                                            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Needs Review</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gray-900 mb-2">Question 3</h3>
+                                        <p class="text-sm text-gray-700 leading-relaxed">
+                                            If 2x - 8 = 10, what is the value of x?
+                                        </p>
+                                        <div class="flex items-center gap-2 flex-wrap mt-2">
+                                            <span class="text-xs text-gray-600">Topics:</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-full">Linear Equations</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                            <i data-lucide="edit" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-3">
+                                    <p class="text-xs font-medium text-gray-700 mb-2">Options:</p>
+                                    <ul class="space-y-1 text-sm text-gray-600">
+                                        <li>A) x = 6</li>
+                                        <li>B) x = 7</li>
+                                        <li>C) x = 8</li>
+                                        <li>D) x = 9</li>
+                                    </ul>
+                                    <p class="text-xs text-green-600 mt-2">Correct Answer: D</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 border-t border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                    Previous
+                                </button>
+                                <span class="text-sm text-gray-600">Page 1 of 125</span>
+                                <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="p-2 bg-blue-100 rounded-lg">
+                                    <i data-lucide="help-circle" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">MCQ Questions</h3>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Create multiple choice questions with 4 options, correct answer marking, and detailed explanations.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="p-2 bg-purple-100 rounded-lg">
+                                    <i data-lucide="file-text" class="w-5 h-5 text-purple-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Text Questions</h3>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Create descriptive questions with sample answers and marking schemes for subjective evaluation.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="p-2 bg-green-100 rounded-lg">
+                                    <i data-lucide="tag" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Question Categories</h3>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Categorize questions by mark values (2, 5, 10, 15) and difficulty levels for better organization.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

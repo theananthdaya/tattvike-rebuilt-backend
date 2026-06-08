@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher: Class Dashboard (Mockup)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        /* Only one screen visible at a time */
+        [data-screen] { display: none !important; }
+        [data-screen].active { display: flex !important; }
+        .kpi-card.clickable { cursor: pointer; }
+        .kpi-card.clickable:hover { ring: 2px solid rgba(59, 130, 246, 0.5); }
+        .student-row.clickable { cursor: pointer; }
+        .student-row.clickable:hover { background-color: rgb(243 244 246); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex h-screen">
+        <!-- Sidebar (same on all screens) -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col shrink-0">
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">School Teacher</p>
+            </div>
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li><a href="#class-dashboard" class="nav-link flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Class Dashboard</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="calendar" class="w-5 h-5"></i><span>Teaching Schedule</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="book-open" class="w-5 h-5"></i><span>Exam Topics</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="users" class="w-5 h-5"></i><span>My Students</span></a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main: exactly ONE screen visible via .active -->
+        <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+            <!-- ==================== SCREEN 1: CLASS DASHBOARD ==================== -->
+            <div data-screen="class-dashboard" class="active flex flex-col flex-1 overflow-hidden">
+                <!-- Breadcrumb: you are here -->
+                <div class="bg-white border-b border-gray-100 px-6 py-2 shrink-0">
+                    <nav class="flex items-center gap-2 text-sm">
+                        <span class="font-medium text-gray-900">Class Dashboard</span>
+                        <span class="text-gray-400">—</span>
+                        <span class="text-gray-500">Grade 9 A · Chemistry</span>
+                    </nav>
+                </div>
+                <header class="bg-white border-b border-gray-200 px-6 py-4 shrink-0">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">Class Dashboard</h2>
+                            <p class="text-sm text-gray-500 mt-1">Snapshot by class/subject. Click cards to see details; click a student to open their dashboard.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                <option>Grade 9 A — Chemistry</option>
+                                <option>Grade 9 A — Mathematics</option>
+                            </select>
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 flex items-center gap-2 text-sm"><i data-lucide="download" class="w-4 h-4"></i> Export</button>
+                        </div>
+                    </div>
+                </header>
+                <main class="flex-1 overflow-y-auto p-6">
+                    <!-- KPI cards: click "Needs attention" / "Exam at risk" to show detail list -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white rounded-lg card-shadow p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500">Students</p>
+                                    <p class="text-2xl font-bold text-gray-900">32</p>
+                                </div>
+                                <i data-lucide="users" class="w-8 h-8 text-blue-500"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg card-shadow p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500">Avg. progress</p>
+                                    <p class="text-2xl font-bold text-green-600">78%</p>
+                                </div>
+                                <i data-lucide="trending-up" class="w-8 h-8 text-green-500"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg card-shadow p-4 kpi-card clickable border-2 border-transparent hover:border-amber-400 rounded-lg" id="kpi-needs-attention" title="Click to see list">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500">Needs attention</p>
+                                    <p class="text-2xl font-bold text-amber-600">5</p>
+                                    <p class="text-xs text-amber-600 mt-0.5">Click to see list</p>
+                                </div>
+                                <i data-lucide="alert-circle" class="w-8 h-8 text-amber-500"></i>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg card-shadow p-4 kpi-card clickable border-2 border-transparent hover:border-red-400 rounded-lg" id="kpi-exam-risk" title="Click to see list">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500">Exam at risk</p>
+                                    <p class="text-2xl font-bold text-red-600">2</p>
+                                    <p class="text-xs text-red-600 mt-0.5">Click to see list</p>
+                                </div>
+                                <i data-lucide="calendar-x" class="w-8 h-8 text-red-500"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drill-down detail panel (hidden by default; shown when a KPI card is clicked) -->
+                    <div id="class-detail-panel" class="hidden mb-6">
+                        <div class="bg-white rounded-lg card-shadow border-2 border-amber-200 overflow-hidden">
+                            <div class="px-4 py-3 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+                                <h3 class="font-semibold text-gray-900" id="class-detail-title">Students needing attention</h3>
+                                <button type="button" id="class-detail-close" class="text-gray-500 hover:text-gray-700 flex items-center gap-1 text-sm"><i data-lucide="x" class="w-4 h-4"></i> Close</button>
+                            </div>
+                            <div class="p-4" id="class-detail-list">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hotspots -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg card-shadow p-4 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2"><i data-lucide="zap" class="w-5 h-5 text-amber-600"></i> Hotspots — click a row to open that student’s dashboard</h3>
+                        <div class="space-y-2">
+                            <div class="student-row clickable flex items-center justify-between p-3 bg-white rounded-lg border border-amber-100" data-student-id="emma" onclick="goToStudent('emma')">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    <span class="font-medium text-gray-900">Emma Davis</span>
+                                    <span class="text-sm text-gray-600">5 topics taught but not revised; exam in 12 days</span>
+                                </div>
+                                <span class="text-sm text-amber-700 font-medium">View dashboard →</span>
+                            </div>
+                            <div class="student-row clickable flex items-center justify-between p-3 bg-white rounded-lg border border-amber-100" data-student-id="rahul" onclick="goToStudent('rahul')">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                                    <span class="font-medium text-gray-900">Rahul K.</span>
+                                    <span class="text-sm text-gray-600">0/2 exam practices done; Term 1 in 10 days</span>
+                                </div>
+                                <span class="text-sm text-amber-700 font-medium">View dashboard →</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Class roster -->
+                    <div class="bg-white rounded-lg card-shadow overflow-hidden">
+                        <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-900">Class roster — click a row to open that student’s dashboard</h3>
+                            <input type="search" placeholder="Search students..." class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm w-56">
+                        </div>
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-50 text-left text-gray-600">
+                                <tr>
+                                    <th class="px-4 py-3 font-medium">Student</th>
+                                    <th class="px-4 py-3 font-medium">Learning progress</th>
+                                    <th class="px-4 py-3 font-medium">Exam prep</th>
+                                    <th class="px-4 py-3 font-medium">Status</th>
+                                    <th class="px-4 py-3 font-medium w-28">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="student-row clickable border-t border-gray-100" data-student-id="sarah" onclick="goToStudent('sarah')">
+                                    <td class="px-4 py-3 font-medium text-gray-900">Sarah Johnson</td>
+                                    <td class="px-4 py-3"><span class="text-green-600 font-medium">85%</span> Taught 28/30 · Revised 22</td>
+                                    <td class="px-4 py-3">Term 1: 2/2 practices</td>
+                                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-green-100 text-green-800">On track</span></td>
+                                    <td class="px-4 py-3"><span class="text-blue-600 font-medium">View dashboard</span></td>
+                                </tr>
+                                <tr class="student-row clickable border-t border-gray-100" data-student-id="mike" onclick="goToStudent('mike')">
+                                    <td class="px-4 py-3 font-medium text-gray-900">Mike Chen</td>
+                                    <td class="px-4 py-3"><span class="text-green-600 font-medium">72%</span> Taught 28/30 · Revised 18</td>
+                                    <td class="px-4 py-3">Term 1: 1/2 practices</td>
+                                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-blue-100 text-blue-800">In progress</span></td>
+                                    <td class="px-4 py-3"><span class="text-blue-600 font-medium">View dashboard</span></td>
+                                </tr>
+                                <tr class="student-row clickable border-t border-gray-100 bg-amber-50/50" data-student-id="emma" onclick="goToStudent('emma')">
+                                    <td class="px-4 py-3 font-medium text-gray-900">Emma Davis</td>
+                                    <td class="px-4 py-3"><span class="text-amber-600 font-medium">52%</span> Taught 25/30 · Revised 12</td>
+                                    <td class="px-4 py-3">Term 1: 0/2 practices</td>
+                                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800">Needs attention</span></td>
+                                    <td class="px-4 py-3"><span class="text-blue-600 font-medium">View dashboard</span></td>
+                                </tr>
+                                <tr class="student-row clickable border-t border-gray-100" data-student-id="alex" onclick="goToStudent('alex')">
+                                    <td class="px-4 py-3 font-medium text-gray-900">Alex Rodriguez</td>
+                                    <td class="px-4 py-3"><span class="text-green-600 font-medium">91%</span> Taught 30/30 · Revised 28</td>
+                                    <td class="px-4 py-3">Term 1: 2/2 practices</td>
+                                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-green-100 text-green-800">On track</span></td>
+                                    <td class="px-4 py-3"><span class="text-blue-600 font-medium">View dashboard</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </main>
+            </div>
+
+            <!-- ==================== SCREEN 2: STUDENT DASHBOARD ==================== -->
+            <div data-screen="student-dashboard" class="flex flex-col flex-1 overflow-hidden">
+                <!-- Breadcrumb -->
+                <div class="bg-white border-b border-gray-100 px-6 py-2 shrink-0">
+                    <nav class="flex items-center gap-2 text-sm">
+                        <a href="#class-dashboard" class="text-blue-600 hover:underline">Class Dashboard</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                        <span class="font-medium text-gray-900" id="student-breadcrumb-name">Emma Davis</span>
+                    </nav>
+                </div>
+                <header class="bg-white border-b border-gray-200 px-6 py-4 shrink-0">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-semibold text-lg" id="student-avatar">ED</div>
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-900" id="student-name-title">Emma Davis</h2>
+                                <p class="text-sm text-gray-500">Grade 9 A · Chemistry</p>
+                            </div>
+                        </div>
+                        <a href="#" id="btn-diagnostics" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg font-medium inline-flex items-center gap-2">
+                            <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                            Diagnostics & intervention
+                        </a>
+                    </div>
+                </header>
+                <main class="flex-1 overflow-y-auto p-6">
+                    <p class="text-sm text-gray-500 mb-4">This is the <strong>Student Dashboard</strong> screen. Use “Diagnostics & intervention” to see suggested actions, or go back to Class Dashboard.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white rounded-lg card-shadow p-5">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Subject learning progress</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between"><span class="text-gray-600">Taught</span><span class="font-medium">25 / 30 topics</span></div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-500 h-2.5 rounded-full" style="width: 83%"></div></div>
+                                <div class="flex items-center justify-between"><span class="text-gray-600">Daily revision done</span><span class="font-medium text-amber-600">12 / 25</span></div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-amber-500 h-2.5 rounded-full" style="width: 48%"></div></div>
+                                <div class="flex items-center justify-between"><span class="text-gray-600">Practiced (2 per topic)</span><span class="font-medium">5 / 25</span></div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-gray-400 h-2.5 rounded-full" style="width: 20%"></div></div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg card-shadow p-5">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Exam preparation</h3>
+                            <div class="p-3 rounded-lg bg-gray-50">
+                                <p class="font-medium text-gray-900">Term 1 Exam</p>
+                                <p class="text-sm text-gray-500">In 12 days</p>
+                                <p class="text-sm mt-1">Revision: 8/15 · Practice: 0/2</p>
+                                <div class="w-full bg-gray-200 rounded-full h-1.5 mt-2"><div class="bg-amber-500 h-1.5 rounded-full" style="width: 27%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-white rounded-lg card-shadow p-5">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent activity</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li><span class="text-gray-400">2 days ago</span> Revised topic: Atomic structure</li>
+                                <li><span class="text-gray-400">3 days ago</span> Completed practice 1 — Lesson 2</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg card-shadow p-5">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">Areas to focus</h3>
+                            <ul class="space-y-2 text-sm text-amber-700">
+                                <li class="flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i> 5 topics taught but not revised</li>
+                                <li class="flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i> Term 1 exam practice not started</li>
+                            </ul>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <!-- ==================== SCREEN 3: STUDENT DIAGNOSTICS & INTERVENTION ==================== -->
+            <div data-screen="student-diagnostics" class="flex flex-col flex-1 overflow-hidden">
+                <!-- Breadcrumb -->
+                <div class="bg-white border-b border-gray-100 px-6 py-2 shrink-0">
+                    <nav class="flex items-center gap-2 text-sm">
+                        <a href="#class-dashboard" class="text-blue-600 hover:underline">Class Dashboard</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                        <a href="#" id="diagnostics-breadcrumb-student" class="text-blue-600 hover:underline">Emma Davis</a>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+                        <span class="font-medium text-gray-900">Diagnostics & intervention</span>
+                    </nav>
+                </div>
+                <header class="bg-white border-b border-gray-200 px-6 py-4 shrink-0">
+                    <h2 class="text-xl font-bold text-gray-900">Diagnostics & suggested actions</h2>
+                    <p class="text-sm text-gray-500 mt-1">For <span id="diagnostics-student-name">Emma Davis</span></p>
+                </header>
+                <main class="flex-1 overflow-y-auto p-6">
+                    <p class="text-sm text-gray-500 mb-4">This is the <strong>Diagnostics & intervention</strong> screen. Suggested actions and summary below.</p>
+                    <div class="bg-white rounded-lg card-shadow p-5 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Diagnostic summary</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg border border-amber-200 bg-amber-50">
+                                <p class="font-medium text-amber-800">Topics taught but not revised</p>
+                                <p class="text-2xl font-bold text-amber-700 mt-1">5</p>
+                                <p class="text-sm text-amber-700 mt-1">Beyond 7-day window: 2</p>
+                            </div>
+                            <div class="p-4 rounded-lg border border-red-200 bg-red-50">
+                                <p class="font-medium text-red-800">Exam practice (Term 1)</p>
+                                <p class="text-2xl font-bold text-red-700 mt-1">0 / 2</p>
+                                <p class="text-sm text-red-700 mt-1">Exam in 12 days</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg card-shadow p-5 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Suggested actions</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start justify-between gap-4 p-4 rounded-lg border border-gray-200">
+                                <div>
+                                    <p class="font-medium text-gray-900">Recommend revision for overdue topics</p>
+                                    <p class="text-sm text-gray-600 mt-1">Send in-app reminder to revise: Chemical bonding, Periodic classification.</p>
+                                </div>
+                                <div class="flex gap-2 shrink-0">
+                                    <button class="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-sm font-medium">Send reminder</button>
+                                    <button class="px-3 py-1.5 rounded-lg border border-gray-300 text-sm">Dismiss</button>
+                                </div>
+                            </div>
+                            <div class="flex items-start justify-between gap-4 p-4 rounded-lg border border-gray-200">
+                                <div>
+                                    <p class="font-medium text-gray-900">Nudge for exam practice</p>
+                                    <p class="text-sm text-gray-600 mt-1">Term 1 in 12 days. Suggest starting Exam Practice 1.</p>
+                                </div>
+                                <div class="flex gap-2 shrink-0">
+                                    <button class="px-3 py-1.5 rounded-lg bg-indigo-500 text-white text-sm font-medium">Send nudge</button>
+                                    <button class="px-3 py-1.5 rounded-lg border border-gray-300 text-sm">Dismiss</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" id="diagnostics-back-student" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50 inline-flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to student dashboard</a>
+                        <a href="#class-dashboard" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">Back to class dashboard</a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const studentData = {
+            emma: { name: 'Emma Davis', initials: 'ED' },
+            sarah: { name: 'Sarah Johnson', initials: 'SJ' },
+            mike: { name: 'Mike Chen', initials: 'MC' },
+            alex: { name: 'Alex Rodriguez', initials: 'AR' },
+            rahul: { name: 'Rahul K.', initials: 'RK' }
+        };
+
+        const needsAttentionList = [
+            { id: 'emma', name: 'Emma Davis', reason: '5 topics taught but not revised; exam in 12 days' },
+            { id: 'rahul', name: 'Rahul K.', reason: '0/2 exam practices; Term 1 in 10 days' },
+            { id: 'mike', name: 'Mike Chen', reason: '3 topics beyond 7-day revision window' },
+            { id: 'emma', name: 'Emma Davis', reason: 'Low practice score Lesson 4' },
+            { id: 'james', name: 'James W.', reason: 'Behind on daily revision' }
+        ];
+        const examRiskList = [
+            { id: 'emma', name: 'Emma Davis', reason: 'Term 1 in 12 days, 0/2 exam practices' },
+            { id: 'rahul', name: 'Rahul K.', reason: 'Term 1 in 10 days, 0/2 exam practices' }
+        ];
+
+        function setScreen(screenId, studentId) {
+            document.querySelectorAll('[data-screen]').forEach(el => el.classList.remove('active'));
+            const screen = document.querySelector('[data-screen="' + screenId + '"]');
+            if (screen) screen.classList.add('active');
+
+            if (screenId === 'class-dashboard') {
+                document.getElementById('class-detail-panel').classList.add('hidden');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(a => { a.classList.remove('bg-blue-50', 'text-blue-700'); });
+            const nav = document.querySelector('.nav-link[href="#class-dashboard"]');
+            if (nav) nav.classList.add('bg-blue-50', 'text-blue-700');
+
+            if (studentId && studentData[studentId]) {
+                const s = studentData[studentId];
+                document.getElementById('student-breadcrumb-name').textContent = s.name;
+                document.getElementById('student-name-title').textContent = s.name;
+                document.getElementById('student-avatar').textContent = s.initials;
+                document.getElementById('diagnostics-student-name').textContent = s.name;
+                document.getElementById('diagnostics-breadcrumb-student').textContent = s.name;
+                document.getElementById('btn-diagnostics').href = '#diagnostics-' + studentId;
+                document.getElementById('diagnostics-breadcrumb-student').href = '#student-' + studentId;
+                document.getElementById('diagnostics-back-student').href = '#student-' + studentId;
+            }
+
+            // Update document title
+            const titles = {
+                'class-dashboard': 'Class Dashboard — Teacher Mockup',
+                'student-dashboard': (studentId && studentData[studentId] ? studentData[studentId].name + ' — Student Dashboard' : 'Student Dashboard'),
+                'student-diagnostics': (studentId && studentData[studentId] ? studentData[studentId].name + ' — Diagnostics' : 'Diagnostics')
+            };
+            document.title = titles[screenId] || 'Teacher Mockup';
+            if (screenId === 'student-dashboard' && studentId) document.title = (studentData[studentId]?.name || 'Student') + ' — Student Dashboard';
+            if (screenId === 'student-diagnostics' && studentId) document.title = (studentData[studentId]?.name || 'Student') + ' — Diagnostics';
+
+            lucide.createIcons();
+        }
+
+        function goToStudent(id) {
+            location.hash = 'student-' + id;
+        }
+
+        function renderHash() {
+            const hash = (location.hash || '#class-dashboard').slice(1);
+            if (hash === 'class-dashboard') {
+                setScreen('class-dashboard');
+                return;
+            }
+            if (hash.startsWith('student-') && !hash.includes('diagnostics')) {
+                const id = hash.replace('student-', '');
+                setScreen('student-dashboard', id);
+                return;
+            }
+            if (hash.startsWith('diagnostics-')) {
+                const id = hash.replace('diagnostics-', '');
+                setScreen('student-diagnostics', id);
+                return;
+            }
+            setScreen('class-dashboard');
+        }
+
+        // KPI card drill-down: show detail panel
+        document.getElementById('kpi-needs-attention').addEventListener('click', function() {
+            const panel = document.getElementById('class-detail-panel');
+            document.getElementById('class-detail-title').textContent = 'Students needing attention (5) — click a name to open their dashboard';
+            const listEl = document.getElementById('class-detail-list');
+            listEl.innerHTML = needsAttentionList.map(function(s) {
+                return '<div class="student-row clickable flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 border border-gray-100 mb-2" data-student-id="' + s.id + '" onclick="goToStudent(\'' + s.id + '\')"><div><span class="font-medium text-gray-900">' + s.name + '</span><p class="text-sm text-gray-500 mt-0.5">' + s.reason + '</p></div><span class="text-blue-600 text-sm font-medium">View dashboard →</span></div>';
+            }).join('');
+            panel.classList.remove('hidden');
+            lucide.createIcons();
+        });
+        document.getElementById('kpi-exam-risk').addEventListener('click', function() {
+            const panel = document.getElementById('class-detail-panel');
+            document.getElementById('class-detail-title').textContent = 'Students at exam risk (2) — click a name to open their dashboard';
+            const listEl = document.getElementById('class-detail-list');
+            listEl.innerHTML = examRiskList.map(function(s) {
+                return '<div class="student-row clickable flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 border border-gray-100 mb-2" data-student-id="' + s.id + '" onclick="goToStudent(\'' + s.id + '\')"><div><span class="font-medium text-gray-900">' + s.name + '</span><p class="text-sm text-gray-500 mt-0.5">' + s.reason + '</p></div><span class="text-blue-600 text-sm font-medium">View dashboard →</span></div>';
+            }).join('');
+            panel.classList.remove('hidden');
+            lucide.createIcons();
+        });
+        document.getElementById('class-detail-close').addEventListener('click', function() {
+            document.getElementById('class-detail-panel').classList.add('hidden');
+        });
+
+        // Diagnostics button and breadcrumb links use hash; handle back from diagnostics to student
+        document.getElementById('btn-diagnostics').addEventListener('click', function(e) {
+            if (this.getAttribute('href')?.startsWith('#')) return; // let hash navigate
+        });
+        document.getElementById('diagnostics-breadcrumb-student').addEventListener('click', function(e) {
+            e.preventDefault();
+            const href = this.getAttribute('href');
+            if (href) location.hash = href.slice(1);
+        });
+        document.getElementById('diagnostics-back-student').addEventListener('click', function(e) {
+            e.preventDefault();
+            const href = this.getAttribute('href');
+            if (href) location.hash = href.slice(1);
+        });
+
+        window.addEventListener('hashchange', renderHash);
+        renderHash();
+        lucide.createIcons();
+    </script>
+</body>
+</html>

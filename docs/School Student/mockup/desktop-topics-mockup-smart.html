@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Topics List - Smart Button Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Desktop Layout with Sidebar -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Logo/Brand -->
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Smart Textbook</h1>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                            <span>Subjects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            <span>Exams</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                            <span>Schedule</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">John Doe</p>
+                        <p class="text-xs text-gray-500">Class 10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Algebra Topics</h1>
+                        <p class="text-sm text-gray-600">Mathematics - Class 10</p>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-auto">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Page Description -->
+                    <div class="mb-8">
+                        <p class="text-gray-600">Click the button to mark topics as taught or continue learning based on your progress.</p>
+                    </div>
+                    
+                    <!-- Topics Grid -->
+                    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        <!-- Topic 1: Linear Equations (Taught) -->
+                        <div class="bg-white rounded-lg card-shadow border border-gray-200 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-lg font-semibold text-gray-900">Linear Equations</h3>
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">Taught</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Solving equations with one variable</p>
+                                
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Status</span>
+                                        <span class="font-medium text-green-600">Taught</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Practice Attempts</span>
+                                        <span class="font-medium">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                                        Continue Learning
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Topic 2: Inequalities (Revised) -->
+                        <div class="bg-white rounded-lg card-shadow border border-gray-200 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-lg font-semibold text-gray-900">Inequalities</h3>
+                                    <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs font-medium rounded-full">Revised</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Solving and graphing inequalities</p>
+                                
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Status</span>
+                                        <span class="font-medium text-orange-600">Revised</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Practice Attempts</span>
+                                        <span class="font-medium">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                                        Continue Learning
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Topic 3: Word Problems (Practice 1) -->
+                        <div class="bg-white rounded-lg card-shadow border border-gray-200 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-lg font-semibold text-gray-900">Word Problems</h3>
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">Practice 1</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Real-world applications</p>
+                                
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Status</span>
+                                        <span class="font-medium text-blue-600">Practice 1</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Practice Attempts</span>
+                                        <span class="font-medium">1</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                                        Continue Learning
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Topic 4: Systems of Equations (Not Started) -->
+                        <div class="bg-white rounded-lg card-shadow border border-gray-200 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-lg font-semibold text-gray-900">Systems of Equations</h3>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-full">Not Started</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Multiple equations with multiple variables</p>
+                                
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Status</span>
+                                        <span class="font-medium text-gray-600">Not Started</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Practice Attempts</span>
+                                        <span class="font-medium">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors flex items-center justify-center gap-2">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                        Mark as Taught
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Topic 5: Quadratic Equations (Not Started) -->
+                        <div class="bg-white rounded-lg card-shadow border border-gray-200 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-lg font-semibold text-gray-900">Quadratic Equations</h3>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-medium rounded-full">Not Started</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Solving quadratic equations and factoring</p>
+                                
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Status</span>
+                                        <span class="font-medium text-gray-600">Not Started</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Practice Attempts</span>
+                                        <span class="font-medium">0</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors flex items-center justify-center gap-2">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                        Mark as Taught
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Topic 6: Functions (Practiced) -->
+                        <div class="bg-white rounded-lg card-shadow border border-gray-200 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-lg font-semibold text-gray-900">Functions</h3>
+                                    <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs font-medium rounded-full">Practiced</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4">Understanding and graphing functions</p>
+                                
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Status</span>
+                                        <span class="font-medium text-purple-600">Practiced</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-gray-600">Practice Attempts</span>
+                                        <span class="font-medium">2</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                                        Continue Learning
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

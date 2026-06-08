@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational UI Overlay - Mobile Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9) translate(-50%, -50%);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleOut {
+            from {
+                transform: scale(1) translate(-50%, -50%);
+                opacity: 1;
+            }
+            to {
+                transform: scale(0.9) translate(-50%, -50%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes soundWave {
+            0%, 100% {
+                height: 8px;
+                opacity: 0.4;
+            }
+            50% {
+                height: 32px;
+                opacity: 1;
+            }
+        }
+
+        .overlay-panel {
+            width: 90%;
+            max-width: 400px;
+            height: 75vh;
+            max-height: 600px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden; /* Ensures all corners are rounded */
+        }
+
+        .overlay-enter {
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .overlay-exit {
+            animation: scaleOut 0.3s ease-in;
+        }
+
+        .backdrop-enter {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .sound-wave-bar {
+            animation: soundWave 1s ease-in-out infinite;
+        }
+
+        .sound-wave-bar:nth-child(1) { animation-delay: 0s; }
+        .sound-wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .sound-wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .sound-wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .sound-wave-bar:nth-child(5) { animation-delay: 0.4s; }
+        .sound-wave-bar:nth-child(6) { animation-delay: 0.5s; }
+        .sound-wave-bar:nth-child(7) { animation-delay: 0.6s; }
+
+        .text-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Dashboard View -->
+    <div id="dashboardView" class="min-h-screen pb-20">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+            <h1 class="text-xl font-bold">Hi, Sathwave! 👋</h1>
+            <p class="text-blue-100 text-sm mt-1">Here's your learning status today</p>
+        </div>
+
+        <!-- Progress Cards -->
+        <div class="p-4 space-y-4">
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">Mathematics</span>
+                    <span class="text-lg font-bold">75%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: 75%"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-600">Science</span>
+                    <span class="text-lg font-bold">60%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-green-600 h-2 rounded-full" style="width: 60%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="px-4 mb-4">
+            <h2 class="text-lg font-semibold mb-3">Smart Learning Recommendations</h2>
+            <div class="space-y-3">
+                <div class="bg-white rounded-xl p-4 shadow-sm border-l-4 border-blue-500">
+                    <div class="font-semibold text-blue-700">Complete daily revision for Mathematics</div>
+                    <div class="text-sm text-gray-600 mt-1">5 topics taught but not revised</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm border-l-4 border-gray-300">
+                    <div class="font-semibold">Practice Science topics</div>
+                    <div class="text-sm text-gray-600 mt-1">3 topics revised but not practiced</div>
+                </div>
+            </div>
+        </div>
+        <div class="h-32"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around items-center h-16 z-40">
+        <button class="flex flex-col items-center gap-1 text-blue-600">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-xs">Home</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="book" class="w-5 h-5"></i>
+            <span class="text-xs">Subjects</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            <span class="text-xs">Exams</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-gray-400">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            <span class="text-xs">Schedule</span>
+        </button>
+    </div>
+
+    <!-- Conversational UI Overlay -->
+    <div id="overlay" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop (Half transparent, shows parent screen) -->
+        <div id="backdrop" class="fixed inset-0 bg-black/30 backdrop-enter" onclick="closeOverlay()"></div>
+
+        <!-- Overlay Panel (3/4 screen, centered) -->
+        <div id="overlayPanel" class="overlay-panel bg-white overlay-enter flex flex-col">
+            <!-- Header -->
+            <div class="flex items-center justify-between p-4 border-b">
+                <button onclick="closeOverlay()" class="p-2 rounded-lg hover:bg-gray-100">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-600"></i>
+                </button>
+                <button id="voiceToggle" class="p-2 rounded-lg hover:bg-gray-100" onclick="toggleVoiceMode()">
+                    <i data-lucide="mic" class="w-5 h-5 text-blue-600"></i>
+                </button>
+            </div>
+
+            <!-- Content Area (Centered text display) -->
+            <div id="contentArea" class="flex-1 flex items-center justify-center p-6">
+                <!-- Sound Wave Animation (shown when speaking/processing) -->
+                <div id="soundWaveContainer" class="hidden flex items-center justify-center gap-2 h-16">
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                    <div class="sound-wave-bar w-1 bg-blue-600 rounded-full"></div>
+                </div>
+
+                <!-- Text Display (Centered, single message) -->
+                <div id="textDisplay" class="hidden text-center px-4">
+                    <p id="displayText" class="text-lg text-gray-800 leading-relaxed"></p>
+                </div>
+
+                <!-- Recommendations List (shown when recommendations stage) -->
+                <div id="recommendationsList" class="hidden w-full space-y-3">
+                    <div class="recommendation-card bg-blue-50 border-2 border-blue-300 p-4 rounded-xl active:bg-blue-100 cursor-pointer" onclick="selectRecommendation('math-revision')">
+                        <div class="font-semibold text-blue-700">1. Complete daily revision for Mathematics</div>
+                        <div class="text-sm text-gray-600 mt-1">5 topics taught but not revised</div>
+                    </div>
+                    <div class="recommendation-card bg-white border-2 border-gray-200 p-4 rounded-xl active:bg-gray-50 cursor-pointer" onclick="selectRecommendation('science-practice')">
+                        <div class="font-semibold">2. Practice Science topics</div>
+                        <div class="text-sm text-gray-600 mt-1">3 topics revised but not practiced</div>
+                    </div>
+                    <div class="recommendation-card bg-white border-2 border-gray-200 p-4 rounded-xl active:bg-gray-50 cursor-pointer" onclick="selectRecommendation('english-review')">
+                        <div class="font-semibold">3. Review English concepts</div>
+                        <div class="text-sm text-gray-600 mt-1">2 topics need review</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area (Fixed at bottom of overlay) -->
+            <div class="border-t p-4 bg-white">
+                <!-- Voice Mode (Default) -->
+                <div id="voiceInputArea" class="flex flex-col items-center gap-3">
+                    <button id="voiceButton" class="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 flex items-center justify-center text-white shadow-lg" onclick="startVoiceRecording()">
+                        <i data-lucide="mic" class="w-8 h-8"></i>
+                    </button>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-gray-600">Tap to speak</span>
+                        <button onclick="toggleVoiceMode()" class="text-sm text-blue-600 font-medium">Switch to text</button>
+                    </div>
+                </div>
+
+                <!-- Text Mode -->
+                <div id="textInputArea" class="hidden flex items-center gap-2">
+                    <input type="text" id="textInput" placeholder="Type your message..." class="flex-1 px-4 py-3 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" onkeypress="handleKeyPress(event)">
+                    <button onclick="sendTextMessage()" class="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center text-white flex-shrink-0">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let voiceMode = true;
+        let conversationStage = 'greeting';
+
+        lucide.createIcons();
+
+        // Auto-open overlay on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                openOverlay();
+            }, 500);
+        });
+
+        function openOverlay() {
+            const overlay = document.getElementById('overlay');
+            const overlayPanel = document.getElementById('overlayPanel');
+            overlay.classList.remove('hidden');
+            overlayPanel.classList.add('overlay-enter');
+            
+            // Show greeting with sound wave animation
+            setTimeout(() => {
+                showGreeting();
+            }, 500);
+        }
+
+        function closeOverlay() {
+            const overlay = document.getElementById('overlay');
+            const overlayPanel = document.getElementById('overlayPanel');
+            overlayPanel.classList.remove('overlay-enter');
+            overlayPanel.classList.add('overlay-exit');
+            
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlayPanel.classList.remove('overlay-exit');
+            }, 300);
+        }
+
+        function showGreeting() {
+            // Show sound wave animation
+            showSoundWave();
+            
+            // After sound wave animation, show text
+            setTimeout(() => {
+                hideSoundWave();
+                showText("Hi Sathwave! How are you today? 😊");
+                
+                // Show recommendations after greeting
+                setTimeout(() => {
+                    showRecommendations();
+                }, 2500);
+            }, 1500);
+        }
+
+        function showSoundWave() {
+            const soundWaveContainer = document.getElementById('soundWaveContainer');
+            const textDisplay = document.getElementById('textDisplay');
+            const recommendationsList = document.getElementById('recommendationsList');
+            
+            soundWaveContainer.classList.remove('hidden');
+            textDisplay.classList.add('hidden');
+            recommendationsList.classList.add('hidden');
+        }
+
+        function hideSoundWave() {
+            const soundWaveContainer = document.getElementById('soundWaveContainer');
+            soundWaveContainer.classList.add('hidden');
+        }
+
+        function showText(text) {
+            const textDisplay = document.getElementById('textDisplay');
+            const displayText = document.getElementById('displayText');
+            const soundWaveContainer = document.getElementById('soundWaveContainer');
+            const recommendationsList = document.getElementById('recommendationsList');
+            
+            // Hide other elements
+            soundWaveContainer.classList.add('hidden');
+            recommendationsList.classList.add('hidden');
+            
+            // Show and update text
+            displayText.textContent = text;
+            textDisplay.classList.remove('hidden');
+            textDisplay.classList.add('text-fade-in');
+        }
+
+        function showRecommendations() {
+            // Show sound wave first
+            showSoundWave();
+            
+            setTimeout(() => {
+                hideSoundWave();
+                
+                // Show recommendations list
+                const recommendationsList = document.getElementById('recommendationsList');
+                const textDisplay = document.getElementById('textDisplay');
+                
+                textDisplay.classList.add('hidden');
+                recommendationsList.classList.remove('hidden');
+                recommendationsList.classList.add('text-fade-in');
+            }, 1500);
+        }
+
+        function toggleVoiceMode() {
+            voiceMode = !voiceMode;
+            const voiceInputArea = document.getElementById('voiceInputArea');
+            const textInputArea = document.getElementById('textInputArea');
+            const voiceToggle = document.getElementById('voiceToggle');
+            
+            if (voiceMode) {
+                voiceInputArea.classList.remove('hidden');
+                textInputArea.classList.add('hidden');
+                voiceToggle.querySelector('i').setAttribute('data-lucide', 'mic');
+            } else {
+                voiceInputArea.classList.add('hidden');
+                textInputArea.classList.remove('hidden');
+                voiceToggle.querySelector('i').setAttribute('data-lucide', 'keyboard');
+            }
+            lucide.createIcons();
+        }
+
+        function startVoiceRecording() {
+            const voiceButton = document.getElementById('voiceButton');
+            voiceButton.classList.remove('bg-blue-600');
+            voiceButton.classList.add('bg-red-600');
+            
+            // Show sound wave while recording
+            showSoundWave();
+            
+            setTimeout(() => {
+                stopVoiceRecording();
+                simulateVoiceInput("Let's do mathematics");
+            }, 2000);
+        }
+
+        function stopVoiceRecording() {
+            const voiceButton = document.getElementById('voiceButton');
+            voiceButton.classList.remove('bg-red-600');
+            voiceButton.classList.add('bg-blue-600');
+            hideSoundWave();
+        }
+
+        function simulateVoiceInput(text) {
+            // Show student's input text
+            showText(text);
+            
+            // After showing input, show AI response with sound wave
+            setTimeout(() => {
+                showConfirmation(text);
+            }, 1500);
+        }
+
+        function sendTextMessage() {
+            const textInput = document.getElementById('textInput');
+            const message = textInput.value.trim();
+            
+            if (message) {
+                simulateVoiceInput(message);
+                textInput.value = '';
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendTextMessage();
+            }
+        }
+
+        function showConfirmation(input) {
+            // Show sound wave animation (AI processing)
+            showSoundWave();
+            
+            setTimeout(() => {
+                hideSoundWave();
+                
+                let confirmationText = '';
+                if (input.toLowerCase().includes('mathematics') || input.toLowerCase().includes('math')) {
+                    confirmationText = "Great choice! Let's start revising Mathematics topics. 🎯";
+                } else if (input.toLowerCase().includes('science')) {
+                    confirmationText = "Perfect! Let's begin with Science revision. 🔬";
+                } else {
+                    confirmationText = `Excellent! Let's start learning about "${input}". 📚`;
+                }
+                
+                showText(confirmationText);
+                
+                setTimeout(() => {
+                    navigateToTopic();
+                }, 2000);
+            }, 1500);
+        }
+
+        function selectRecommendation(recommendationId) {
+            const recommendations = document.querySelectorAll('.recommendation-card');
+            recommendations.forEach(card => {
+                card.classList.remove('border-blue-400', 'bg-blue-50');
+                card.classList.add('border-gray-200', 'bg-white');
+            });
+            
+            event.currentTarget.classList.remove('border-gray-200', 'bg-white');
+            event.currentTarget.classList.add('border-blue-400', 'bg-blue-50');
+            
+            let responseText = '';
+            if (recommendationId === 'math-revision') {
+                responseText = "Mathematics revision";
+            } else if (recommendationId === 'science-practice') {
+                responseText = "Science practice";
+            } else {
+                responseText = "English review";
+            }
+            
+            // Show selection text
+            showText(responseText);
+            
+            // Show confirmation with sound wave
+            setTimeout(() => {
+                showSoundWave();
+                setTimeout(() => {
+                    hideSoundWave();
+                    showText(`Perfect! Let's start with ${responseText}. 🎯`);
+                    
+                    setTimeout(() => {
+                        navigateToTopic();
+                    }, 2000);
+                }, 1500);
+            }, 1000);
+        }
+
+        function navigateToTopic() {
+            alert('Navigating to topic revision chat...\n\nIn actual implementation:\n1. Close overlay\n2. Navigate to /topic/{topicId}/revision/chat\n3. Show AI Revision Chat');
+            closeOverlay();
+        }
+    </script>
+</body>
+</html>

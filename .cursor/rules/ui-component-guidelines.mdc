@@ -1,0 +1,47 @@
+---
+description: Reuse existing UI components and styles first; Tailwind, loading/error states, accessibility. Use when building or editing pages, components, UI, or styling.
+alwaysApply: false
+---
+
+# UI Component Guidelines
+
+## Component Reuse
+- Use components from [src/components/ui/](mdc:src/components/ui/) first; do not introduce new UI libraries unless necessary.
+- Maintain visual and behavioral consistency.
+
+## Reference Patterns
+- **Pages**: [SubjectsPage.tsx](mdc:src/pages/SubjectsPage.tsx) — Sidebar + main content, loading with skeletons, error handling.
+- **Dashboard**: [SubjectProgressSection.tsx](mdc:src/components/dashboard/SubjectProgressSection.tsx) — progress indicators, card layout.
+- **Forms**: Use existing form components from `src/components/ui/`; follow validation and error patterns.
+
+## Styling
+- Tailwind CSS; use existing spacing, color palette, and typography from the codebase.
+
+## Loading and Error States
+- Skeleton loading for better UX; show loading and error states; user-friendly error messages.
+
+## Responsive and Accessibility
+- Mobile-first; consistent breakpoints; semantic HTML, ARIA where needed, keyboard navigation, color contrast.
+
+## Component Structure
+```typescript
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+interface ComponentProps { /* clear prop interfaces */ }
+
+export function ComponentName({ prop1, prop2 }: ComponentProps) {
+  const { data, isLoading, error } = useExistingHook();
+  if (isLoading) return <Skeleton />;
+  if (error) return <ErrorMessage />;
+  return (
+    <Card>
+      <CardHeader>{/* ... */}</CardHeader>
+      <CardContent>{/* ... */}</CardContent>
+    </Card>
+  );
+}
+```
+
+## File and Naming
+- Pages: `src/pages/`; reusable components: `src/components/`; layout: `src/components/layout/`. Components: PascalCase; props: camelCase. See **typescript-react-patterns** for full naming conventions.

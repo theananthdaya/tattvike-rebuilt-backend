@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - Subject Management (Mobile - All Tabs)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Mobile Layout -->
+    <div class="flex flex-col h-screen max-w-md mx-auto bg-white">
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200 px-4 py-3 sticky top-0 z-10">
+            <div class="flex items-center gap-3 mb-2">
+                <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div class="flex-1">
+                    <h1 class="text-lg font-bold text-gray-900">Mathematics</h1>
+                    <p class="text-xs text-gray-600">Class 9-10 • CBSE</p>
+                </div>
+            </div>
+            <button class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center justify-center gap-2">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                Mark Complete
+            </button>
+        </header>
+        
+        <!-- Content Area -->
+        <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+            <!-- Subject Overview -->
+            <div class="bg-white rounded-lg card-shadow p-4">
+                <h2 class="text-base font-semibold text-gray-900 mb-3">Subject Overview</h2>
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <p class="text-xl font-bold text-blue-600">24</p>
+                        <p class="text-xs text-gray-600">Lessons</p>
+                    </div>
+                    <div class="text-center p-3 bg-green-50 rounded-lg">
+                        <p class="text-xl font-bold text-green-600">156</p>
+                        <p class="text-xs text-gray-600">Topics</p>
+                    </div>
+                    <div class="text-center p-3 bg-purple-50 rounded-lg">
+                        <p class="text-xl font-bold text-purple-600">312</p>
+                        <p class="text-xs text-gray-600">Concepts</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Complete</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-white rounded-lg card-shadow">
+                <div class="border-b border-gray-200 overflow-x-auto">
+                    <div class="flex space-x-4 px-4 min-w-max">
+                        <button class="py-3 px-2 border-b-2 border-blue-500 text-blue-600 text-sm font-medium whitespace-nowrap" onclick="showTab('lessons')">
+                            Lessons
+                        </button>
+                        <button class="py-3 px-2 border-b-2 border-transparent text-gray-500 text-sm whitespace-nowrap" onclick="showTab('topics')">
+                            Topics
+                        </button>
+                        <button class="py-3 px-2 border-b-2 border-transparent text-gray-500 text-sm whitespace-nowrap" onclick="showTab('concepts')">
+                            Concepts
+                        </button>
+                        <button class="py-3 px-2 border-b-2 border-transparent text-gray-500 text-sm whitespace-nowrap" onclick="showTab('questions')">
+                            Questions
+                        </button>
+                        <button class="py-3 px-2 border-b-2 border-transparent text-gray-500 text-sm whitespace-nowrap" onclick="showTab('textbook')">
+                            Textbook
+                        </button>
+                        <button class="py-3 px-2 border-b-2 border-transparent text-gray-500 text-sm whitespace-nowrap" onclick="showTab('validation')">
+                            Validation
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="p-4">
+                    <!-- Lessons Tab -->
+                    <div id="tab-lessons" class="tab-content">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-semibold text-gray-900">Lessons</h3>
+                            <button class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs flex items-center gap-1">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                Add
+                            </button>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="border border-gray-200 rounded-lg p-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="book-open" class="w-4 h-4 text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-sm text-gray-900">Lesson 1: Algebra</p>
+                                            <p class="text-xs text-gray-600">8 Topics • 24 Concepts</p>
+                                        </div>
+                                    </div>
+                                    <button class="p-1.5 text-gray-600">
+                                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topics Tab -->
+                    <div id="tab-topics" class="tab-content hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-semibold text-gray-900">Topics</h3>
+                            <button class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs flex items-center gap-1">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                Add
+                            </button>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="border border-gray-200 rounded-lg p-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="target" class="w-4 h-4 text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-sm text-gray-900">Linear Equations</p>
+                                            <p class="text-xs text-gray-600">4 Concepts</p>
+                                        </div>
+                                    </div>
+                                    <button class="p-1.5 text-gray-600">
+                                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concepts Tab -->
+                    <div id="tab-concepts" class="tab-content hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-semibold text-gray-900">Concepts</h3>
+                            <button class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs flex items-center gap-1">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                Add
+                            </button>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="border border-gray-200 rounded-lg p-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="lightbulb" class="w-4 h-4 text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-sm text-gray-900">Solving Linear Equations</p>
+                                            <p class="text-xs text-gray-600">Topic: Linear Equations</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <button class="p-1.5 text-blue-600" onclick="window.location.href='platform-teacher-concept-ai-content-mobile.html'">
+                                            <i data-lucide="brain" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-1.5 text-gray-600">
+                                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Bank Tab -->
+                    <div id="tab-questions" class="tab-content hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-semibold text-gray-900">Question Bank</h3>
+                            <button class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs flex items-center gap-1" onclick="window.location.href='platform-teacher-question-bank-mobile.html'">
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                                View All
+                            </button>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="border border-gray-200 rounded-lg p-3">
+                                <div class="flex items-start justify-between mb-2">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-xs rounded-full">2M</span>
+                                            <span class="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded-full">MCQ</span>
+                                        </div>
+                                        <p class="text-sm text-gray-700 mb-2">Solve for x: 5x + 12 = 32</p>
+                                        <div class="flex items-center gap-1 flex-wrap">
+                                            <span class="text-xs text-gray-600">Topics:</span>
+                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-xs rounded-full">Linear Equations</span>
+                                            <span class="px-2 py-0.5 bg-gray-100 text-gray-700 text-xs rounded-full">Basic Algebra</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Textbook Upload Tab -->
+                    <div id="tab-textbook" class="tab-content hidden">
+                        <div class="space-y-4">
+                            <h3 class="text-base font-semibold text-gray-900">Textbook Upload</h3>
+                            <div class="border border-gray-200 rounded-lg p-6 text-center">
+                                <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-3 text-gray-300"></i>
+                                <p class="text-sm text-gray-600 mb-2">No textbook uploaded</p>
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm">
+                                    Upload Textbook
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Validation Tab -->
+                    <div id="tab-validation" class="tab-content hidden">
+                        <div class="space-y-4">
+                            <h3 class="text-base font-semibold text-gray-900">Content Validation</h3>
+                            <div class="border border-gray-200 rounded-lg p-6 text-center">
+                                <i data-lucide="check-circle" class="w-12 h-12 mx-auto mb-3 text-green-300"></i>
+                                <p class="text-sm text-gray-600 mb-2">Validation not run</p>
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm">
+                                    Run Validation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bg-white border-t border-gray-200 px-4 py-2">
+            <div class="flex items-center justify-around">
+                <a href="#" class="flex flex-col items-center gap-1 text-gray-600">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span class="text-xs">Dashboard</span>
+                </a>
+                <a href="#" class="flex flex-col items-center gap-1 text-blue-600">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span class="text-xs">Subjects</span>
+                </a>
+                <a href="#" class="flex flex-col items-center gap-1 text-gray-600">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span class="text-xs">Questions</span>
+                </a>
+                <a href="#" class="flex flex-col items-center gap-1 text-gray-600">
+                    <i data-lucide="brain" class="w-5 h-5"></i>
+                    <span class="text-xs">AI Training</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.border-b-2').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600', 'font-medium');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-blue-500', 'text-blue-600', 'font-medium');
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+
+

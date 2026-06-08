@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Topic Landing - Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .concept-button { transition: all 0.2s ease-in-out; }
+        .concept-button:active { transform: scale(0.98); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Section -->
+    <div class="gradient-bg text-white p-6 rounded-b-3xl mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <button class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h1 class="text-xl font-bold">Metals and Non-metals</h1>
+                    <p class="text-blue-100 text-sm">Study of properties and characteristics</p>
+                </div>
+            </div>
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </div>
+        </div>
+        
+        <!-- Status Badge -->
+        <div class="flex items-center gap-2">
+            <div class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">
+                Revised
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="px-4 pb-32">
+        <!-- AI Revision Section -->
+        <div class="bg-white rounded-2xl p-6 card-shadow border border-gray-100 mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-2">AI-Guided Revision</h2>
+            <p class="text-sm text-gray-600 mb-6">Click on the key concepts below to explore them with the AI tutor. Mark all concepts as complete to finish your revision.</p>
+            
+            <!-- Revision Progress -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="trophy" class="w-5 h-5 text-yellow-500"></i>
+                        <span class="text-sm font-medium text-gray-900">Revision Progress</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                        <span class="text-sm text-green-600 font-medium">Complete</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="bg-blue-600 h-3 rounded-full" style="width: 80%"></div>
+                </div>
+            </div>
+            
+            <!-- Key Concepts -->
+            <div class="mb-6">
+                <h3 class="text-sm font-medium text-gray-900 mb-3">Key Concepts:</h3>
+                <div class="space-y-3">
+                    <button class="concept-button w-full flex items-center p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-900">Properties of Metals</span>
+                        </div>
+                    </button>
+                    
+                    <button class="concept-button w-full flex items-center p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-900">Properties of Non-metals</span>
+                        </div>
+                    </button>
+                    
+                    <button class="concept-button w-full flex items-center p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="check" class="w-4 h-4 text-green-600"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-900">Reactivity Series</span>
+                        </div>
+                    </button>
+                    
+                    <button class="concept-button w-full flex items-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="play" class="w-4 h-4 text-orange-600"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-900">Uses of Metals and Non-metals</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- AI Actions -->
+            <div class="space-y-3">
+                <button class="w-full flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="help-circle" class="w-5 h-5 text-blue-600"></i>
+                        <span class="text-sm font-medium text-gray-900">Ask AI Question</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-blue-600"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Action Buttons -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4">
+        <div class="flex gap-3">
+            <button class="flex-1 bg-blue-600 text-white py-4 px-4 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-colors">
+                Mark As Revised
+            </button>
+            <button class="flex-1 bg-gray-300 text-gray-500 py-4 px-4 rounded-xl font-semibold text-sm cursor-not-allowed" disabled>
+                Practice
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html> 

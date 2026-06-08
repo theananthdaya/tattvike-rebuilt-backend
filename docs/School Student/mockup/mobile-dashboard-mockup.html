@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Dashboard Mockup - Enhanced Status-First Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        .mobile-container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 16px 24px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px 16px;
+        }
+
+        .status-overview {
+            margin-bottom: 24px;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .status-card.primary {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-color: #0ea5e9;
+        }
+
+        .status-card.success {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-color: #22c55e;
+        }
+
+        .status-card.warning {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: #f59e0b;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .status-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .status-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .status-icon.blue { background: #dbeafe; color: #1d4ed8; }
+        .status-icon.green { background: #dcfce7; color: #16a34a; }
+        .status-icon.orange { background: #fed7aa; color: #ea580c; }
+
+        .status-content {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .status-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-icon {
+            width: 20px;
+            height: 20px;
+            color: #3b82f6;
+        }
+
+        .continue-learning {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .continue-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .continue-item:hover {
+            background: #f1f5f9;
+            transform: translateY(-1px);
+        }
+
+        .continue-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .continue-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .continue-content {
+            flex: 1;
+        }
+
+        .continue-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #111827;
+            margin-bottom: 2px;
+        }
+
+        .continue-subtitle {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .continue-progress {
+            font-size: 12px;
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .continue-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .continue-button:hover {
+            background: #2563eb;
+        }
+
+        .tasks-section {
+            margin-bottom: 24px;
+        }
+
+        .task-item {
+            background: white;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid #3b82f6;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .task-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .task-item.high-priority {
+            border-left-color: #ef4444;
+        }
+
+        .task-item.medium-priority {
+            border-left-color: #f59e0b;
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .task-priority {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .task-priority.high {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .task-priority.medium {
+            background: #fffbeb;
+            color: #d97706;
+        }
+
+        .task-subtitle {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .task-time {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .progress-section {
+            margin-bottom: 24px;
+        }
+
+        .progress-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .progress-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .progress-percentage {
+            font-weight: 700;
+            font-size: 16px;
+            color: #3b82f6;
+        }
+
+        .activity-section {
+            margin-bottom: 24px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 500;
+            font-size: 13px;
+            color: #111827;
+            margin-bottom: 2px;
+        }
+
+        .activity-subtitle {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .activity-time {
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .badge.completed {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .badge.in-progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .badge.new {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .emoji {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Hi, Sarah! 👋</h1>
+            <p>Here's where you are today</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Status Overview -->
+            <div class="status-overview">
+                <div class="status-card primary">
+                    <div class="status-header">
+                        <span class="status-title">This Week's Focus</span>
+                        <div class="status-icon blue">📚</div>
+                    </div>
+                    <div class="status-content">Mathematics & Physics</div>
+                    <div class="status-subtitle">You're actively learning 2 subjects with 3 topics in progress</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+
+                <div class="status-card success">
+                    <div class="status-header">
+                        <span class="status-title">Exam Timeline</span>
+                        <div class="status-icon green">📅</div>
+                    </div>
+                    <div class="status-content">Math Term 1 Exam in 5 days</div>
+                    <div class="status-subtitle">You're 78% ready - great progress! Keep up the daily practice.</div>
+                </div>
+
+                <div class="status-card warning">
+                    <div class="status-header">
+                        <span class="status-title">Today's Goal</span>
+                        <div class="status-icon orange">🎯</div>
+                    </div>
+                    <div class="status-content">Complete Algebra Topic 3</div>
+                    <div class="status-subtitle">You're 3 days ahead of schedule. Well done!</div>
+                </div>
+            </div>
+
+            <!-- Continue Learning -->
+            <div class="section-title">
+                <span class="section-icon">▶️</span>
+                Continue Your Learning
+            </div>
+            <div class="continue-learning">
+                <div class="continue-item">
+                    <div class="continue-icon" style="background: #dbeafe; color: #1d4ed8;">📖</div>
+                    <div class="continue-content">
+                        <div class="continue-title">Introduction to Algebra</div>
+                        <div class="continue-subtitle">Mathematics • Topic 3 of 5</div>
+                        <div class="continue-progress">65% complete</div>
+                    </div>
+                    <button class="continue-button">Continue</button>
+                </div>
+                <div class="continue-item">
+                    <div class="continue-icon" style="background: #dcfce7; color: #16a34a;">⚡</div>
+                    <div class="continue-content">
+                        <div class="continue-title">Newton's Laws Practice</div>
+                        <div class="continue-subtitle">Physics • Practice Session</div>
+                        <div class="continue-progress">2 of 5 questions done</div>
+                    </div>
+                    <button class="continue-button">Continue</button>
+                </div>
+            </div>
+
+            <!-- Today's Organized Tasks -->
+            <div class="section-title">
+                <span class="section-icon">📋</span>
+                Today's Organized Tasks
+            </div>
+            <div class="tasks-section">
+                <div class="task-item high-priority">
+                    <div class="task-header">
+                        <div class="task-title">Complete daily revision for Algebra</div>
+                        <div class="task-priority high">High</div>
+                    </div>
+                    <div class="task-subtitle">Mathematics • 15 minutes</div>
+                    <div class="task-time">Due: Today</div>
+                </div>
+                <div class="task-item medium-priority">
+                    <div class="task-header">
+                        <div class="task-title">Practice lesson 1 - Linear Equations</div>
+                        <div class="task-priority medium">Medium</div>
+                    </div>
+                    <div class="task-subtitle">Mathematics • 20 minutes</div>
+                    <div class="task-time">Due: Tomorrow</div>
+                </div>
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-title">Review Physics Chapter 2</div>
+                        <div class="task-priority">Low</div>
+                    </div>
+                    <div class="task-subtitle">Physics • 10 minutes</div>
+                    <div class="task-time">Due: May 18</div>
+                </div>
+            </div>
+
+            <!-- Recent Progress -->
+            <div class="section-title">
+                <span class="section-icon">📈</span>
+                Recent Progress
+            </div>
+            <div class="activity-section">
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #dcfce7; color: #16a34a;">✅</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Completed Linear Equations revision</div>
+                        <div class="activity-subtitle">Physics • 100% complete</div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                    <span class="badge completed">Completed</span>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #dbeafe; color: #1d4ed8;">📖</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Started Algebra Topic 3</div>
+                        <div class="activity-subtitle">Mathematics • 65% complete</div>
+                        <div class="activity-time">10 minutes ago</div>
+                    </div>
+                    <span class="badge in-progress">In Progress</span>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: #fef3c7; color: #d97706;">🎯</div>
+                    <div class="activity-content">
+                        <div class="activity-title">Daily revision: Newton's Laws</div>
+                        <div class="activity-subtitle">Physics • New task</div>
+                        <div class="activity-time">Just now</div>
+                    </div>
+                    <span class="badge new">New</span>
+                </div>
+            </div>
+
+            <!-- Subject Progress Overview -->
+            <div class="section-title">
+                <span class="section-icon">📊</span>
+                Your Progress Overview
+            </div>
+            <div class="progress-section">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">Mathematics</div>
+                        <div class="progress-percentage">78%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                    <div class="status-subtitle">3 of 5 topics completed • 2 in progress</div>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div class="progress-title">Physics</div>
+                        <div class="progress-percentage">65%</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="status-subtitle">2 of 4 topics completed • 1 in progress</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,28 @@
+---
+description: Functional React components, hooks, React Query, state management, and file/naming conventions. Use when writing or editing components, hooks, pages, or discussing React or TypeScript patterns.
+alwaysApply: false
+---
+
+# TypeScript and React Patterns
+
+## Component Patterns
+- Functional components only (no class components).
+- TypeScript interfaces for props; React hooks for state; `@tanstack/react-query` for server data.
+
+## Hook Patterns
+- **Data fetching**: Prefer React Query (`useQuery`) with `queryKey`, `queryFn`, `enabled`.
+- **Local state**: `useState`; side effects in `useEffect`; use `useContext` sparingly (e.g. auth).
+
+## Type Definitions
+- Database types in [src/lib/types/dataModels.ts](mdc:src/lib/types/dataModels.ts); UI types in [src/lib/types/uiModels.ts](mdc:src/lib/types/uiModels.ts); mappers in [src/lib/utils/dataMappers.ts](mdc:src/lib/utils/dataMappers.ts). See **type-safety-guidelines**.
+
+## Error and Loading
+- Try-catch in async code; return undefined/null for not found.
+- Use React Query `isLoading` and `isError`; show skeletons and user-friendly error messages.
+
+## File Organization
+- Components: `src/components/`; Pages: `src/pages/`; Hooks: `src/hooks/`; Services: `src/services/`; Types: `src/lib/types/`; Utils: `src/lib/utils/`. See **architecture-patterns** for full layout.
+
+## Imports and Naming
+- Absolute imports with `@/`; group React, third-party, internal.
+- Components: PascalCase (e.g. `ExamTopicsPage`); hooks: `use` prefix (e.g. `useExamTopics`); services: camelCase; types: PascalCase; files: kebab-case for pages, camelCase for others.

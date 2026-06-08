@@ -1,0 +1,82 @@
+---
+description: Patterns for migrating features from mock data to database. Use when migrating a feature to real data, replacing mocks with API calls, adding aggregation services, progress summaries, or wiring hooks and loading states.
+alwaysApply: false
+---
+
+# Database Migration Patterns
+
+Follow **architecture-patterns** for the Repository-Service-Hook layering. For exam/subject relationship chains see **exam-data-relationships**.
+
+## Data Fetching Pattern
+Follow the pattern established in migrated components:
+
+```typescript
+// Get user context
+const { profile, user } = useAuth();
+const schoolId = profile?.schoolId;
+const grade = profile?.grade;
+
+// Fetch data using hooks
+const { data: items, isLoading, error } = useItems(schoolId, grade);
+
+// Fetch progress summaries
+const [progressSummaries, setProgressSummaries] = useState<Record<string, any>>({});
+const [loadingSummaries, setLoadingSummaries] = useState(false);
+
+useEffect(() => {
+  if (!items || !user?.id) return;
+  setLoadingSummaries(true);
+  Promise.all(items.map(async (item) => {
+    const summary = await getItemProgressSummary(user.id, item.id);
+    return { itemId: item.id, summary };
+  })).then(results => {
+    const summaries: Record<string, any> = {};
+    results.forEach(({ itemId, summary }) => {
+      summaries[itemId] = summary;
+    });
+    setProgressSummaries(summaries);
+    setLoadingSummaries(false);
+  });
+}, [items, user?.id]);
+```
+
+## Loading State Pattern
+Use comprehensive loading states with skeletons:
+
+```typescript
+if (isLoading || loadingSummaries) {
+  return (
+    <div className="flex min-h-screen w-full bg-background">
+      <Sidebar isCollapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      <main className="flex-1 p-8">
+        <div className="mb-8">
+          <Skeleton className="h-8 w-32 mb-4" />
+          <Skeleton className="h-6 w-48" />
+        </div>
+        {/* More skeleton components */}
+      </main>
+    </div>
+  );
+}
+```
+
+## Progress Summary Pattern
+Create aggregation services following [src/services/subjectService.ts](mdc:src/services/subjectService.ts):
+
+```typescript
+export async function getItemProgressSummary(userId: string, itemId: string) {
+  const relatedItems = await getRelatedItems(itemId);
+  const totalItems = relatedItems.length;
+  const allProgress = await getAllProgressForItem(userId, itemId);
+  const completed = allProgress.filter(p => p.status === 'Completed').length;
+  const inProgress = allProgress.filter(p => p.status === 'In Progress').length;
+  return { totalItems, completed, inProgress };
+}
+```
+
+## Migration Checklist
+When migrating from mock data to database:
+1. Data models exist in `dataModels.ts`; repository interfaces and implementations exist
+2. Service layer methods exist; hook layer exists; UI components exist
+3. Create aggregation services (progress summaries) and comprehensive hooks
+4. Update UI to use real data, add proper loading states, remove mock data dependencies

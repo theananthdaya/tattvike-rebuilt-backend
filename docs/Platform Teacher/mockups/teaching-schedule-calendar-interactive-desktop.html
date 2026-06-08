@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - Teaching Schedule Calendar (Interactive) - Desktop Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        
+        /* Topic indicator styles */
+        .topic-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            display: flex;
+            gap: 2px;
+            padding: 0 2px;
+            cursor: pointer;
+        }
+        
+        .topic-bar {
+            flex: 1;
+            background: #3b82f6;
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+        
+        .topic-bar:hover {
+            background: #2563eb;
+            transform: scaleY(1.2);
+        }
+        
+        .topic-bar.multiple {
+            background: #60a5fa;
+        }
+        
+        /* Calendar day with topics */
+        .calendar-day {
+            position: relative;
+            min-height: 120px;
+            padding: 8px;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .calendar-day.has-topics {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .calendar-day:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 8px;
+            background: #1f2937;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 50;
+        }
+        
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid transparent;
+            border-top-color: #1f2937;
+        }
+        
+        .topic-indicator:hover .tooltip {
+            opacity: 1;
+        }
+        
+        /* Popover */
+        .popover {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            margin-bottom: 8px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            z-index: 100;
+            display: none;
+        }
+        
+        .popover.active {
+            display: block;
+        }
+        
+        .popover-header {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .popover-content {
+            padding: 12px;
+            max-height: 256px;
+            overflow-y: auto;
+        }
+        
+        .topic-item {
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            transition: background 0.2s;
+        }
+        
+        .topic-item:hover {
+            background: #f3f4f6;
+        }
+        
+        .topic-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .popover.active {
+            animation: fadeIn 0.2s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Desktop Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">Platform Teacher</p>
+            </div>
+            
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="home" class="w-5 h-5"></i><span>Dashboard</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="layers" class="w-5 h-5"></i><span>Subjects</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg"><i data-lucide="calendar" class="w-5 h-5"></i><span>Teaching Schedule</span></a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Teaching Schedule</h2>
+                        <p class="text-sm text-gray-500 mt-1">CBSE Grade 9 - Chemistry - Academic Year 2025-2026</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 flex items-center gap-2">
+                            <i data-lucide="list" class="w-5 h-5"></i>
+                            List View
+                        </button>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                            Generate Schedule
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Schedule Stats -->
+                <div class="flex gap-6 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-blue-500 rounded"></span>
+                        <span class="text-gray-600">67 Topics Scheduled</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-red-500 rounded"></span>
+                        <span class="text-gray-600">Exam Periods</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-yellow-500 rounded"></span>
+                        <span class="text-gray-600">Holidays</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Calendar View -->
+                <div class="bg-white rounded-lg card-shadow p-6">
+                    <!-- Calendar Controls -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <button class="p-2 hover:bg-gray-100 rounded"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                            <h3 class="text-lg font-semibold text-gray-900">September 2025</h3>
+                            <button class="p-2 hover:bg-gray-100 rounded"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <!-- Calendar Header -->
+                        <div class="grid grid-cols-7 bg-gray-50 border-b border-gray-200">
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Mon</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Tue</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Wed</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Thu</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-700 border-r border-gray-200">Fri</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-500 border-r border-gray-200">Sat</div>
+                            <div class="p-3 text-center text-sm font-medium text-gray-500">Sun</div>
+                        </div>
+
+                        <!-- Calendar Body -->
+                        <div class="grid grid-cols-7">
+                            <!-- Week 1 - Monday (Sep 1) -->
+                            <div class="calendar-day has-topics">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">1</div>
+                                <div class="topic-indicator" onclick="showPopover('day-1')">
+                                    <div class="topic-bar" onmouseover="showTooltip(event, 'Introduction to Chemistry', 'Sep 1 - Sep 1, 2025')"></div>
+                                    <div class="tooltip">Introduction to Chemistry<br><span style="font-size: 10px; opacity: 0.8;">Sep 1 - Sep 1, 2025</span></div>
+                                </div>
+                                <!-- Popover -->
+                                <div class="popover active" id="popover-day-1">
+                                    <div class="popover-header">
+                                        <h4 class="font-semibold text-sm">September 1, 2025</h4>
+                                        <button onclick="hidePopover('day-1')" class="text-gray-400 hover:text-gray-600">
+                                            <i data-lucide="x" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                    <div class="popover-content">
+                                        <div class="topic-item">
+                                            <div class="flex items-start justify-between gap-2 mb-2">
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="flex items-center gap-2 mb-1.5">
+                                                        <i data-lucide="book-open" class="w-3.5 h-3.5 text-gray-400"></i>
+                                                        <p class="font-medium text-sm">Introduction to Chemistry</p>
+                                                    </div>
+                                                    <div class="flex items-center gap-2 flex-wrap ml-5">
+                                                        <span class="text-xs text-gray-500">Sep 1 - Sep 1, 2025</span>
+                                                        <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">Start</span>
+                                                        <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">End</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex gap-1">
+                                                    <button class="p-1.5 hover:bg-gray-100 rounded" title="Edit schedule">
+                                                        <i data-lucide="edit" class="w-3.5 h-3.5 text-gray-600"></i>
+                                                    </button>
+                                                    <button class="p-1.5 hover:bg-red-50 rounded" title="Delete from schedule">
+                                                        <i data-lucide="trash-2" class="w-3.5 h-3.5 text-red-600"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tuesday (Sep 2) -->
+                            <div class="calendar-day has-topics">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">2</div>
+                                <div class="topic-indicator" onclick="showPopover('day-2')">
+                                    <div class="topic-bar" onmouseover="showTooltip(event, 'Atomic Structure', 'Sep 2 - Sep 2, 2025')"></div>
+                                    <div class="tooltip">Atomic Structure<br><span style="font-size: 10px; opacity: 0.8;">Sep 2 - Sep 2, 2025</span></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Wednesday (Sep 3) -->
+                            <div class="calendar-day has-topics">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">3</div>
+                                <div class="topic-indicator" onclick="showPopover('day-3')">
+                                    <div class="topic-bar" onmouseover="showTooltip(event, 'Chemical Bonding', 'Sep 3 - Sep 3, 2025')"></div>
+                                    <div class="tooltip">Chemical Bonding<br><span style="font-size: 10px; opacity: 0.8;">Sep 3 - Sep 3, 2025</span></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Thursday (Sep 4) -->
+                            <div class="calendar-day has-topics">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">4</div>
+                                <div class="topic-indicator" onclick="showPopover('day-4')">
+                                    <div class="topic-bar" onmouseover="showTooltip(event, 'Periodic Table', 'Sep 4 - Sep 4, 2025')"></div>
+                                    <div class="tooltip">Periodic Table<br><span style="font-size: 10px; opacity: 0.8;">Sep 4 - Sep 4, 2025</span></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Friday (Sep 5) -->
+                            <div class="calendar-day has-topics">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">5</div>
+                                <div class="topic-indicator" onclick="showPopover('day-5')">
+                                    <div class="topic-bar" onmouseover="showTooltip(event, 'Chemical Reactions', 'Sep 5 - Sep 5, 2025')"></div>
+                                    <div class="tooltip">Chemical Reactions<br><span style="font-size: 10px; opacity: 0.8;">Sep 5 - Sep 5, 2025</span></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Saturday (Sep 6) - Weekend -->
+                            <div class="calendar-day bg-gray-50">
+                                <div class="text-xs text-gray-400 mb-1">6</div>
+                            </div>
+                            
+                            <!-- Sunday (Sep 7) - Weekend -->
+                            <div class="calendar-day bg-gray-50">
+                                <div class="text-xs text-gray-400 mb-1">7</div>
+                            </div>
+                            
+                            <!-- Week 2 - Monday (Sep 8) - Multiple Topics -->
+                            <div class="calendar-day has-topics">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">8</div>
+                                <div class="topic-indicator" onclick="showPopover('day-8')">
+                                    <div class="topic-bar" onmouseover="showTooltip(event, 'Acids and Bases', 'Sep 8 - Sep 8, 2025')"></div>
+                                    <div class="topic-bar multiple" onmouseover="showTooltip(event, 'Salts and Their Properties', 'Sep 8 - Sep 8, 2025')"></div>
+                                    <div class="tooltip">2 topics scheduled<br><span style="font-size: 10px; opacity: 0.8;">Click to see all</span></div>
+                                </div>
+                                <!-- Popover with multiple topics -->
+                                <div class="popover" id="popover-day-8">
+                                    <div class="popover-header">
+                                        <h4 class="font-semibold text-sm">September 8, 2025</h4>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-0.5 text-xs bg-gray-100 text-gray-700 rounded">2 topics</span>
+                                            <button onclick="hidePopover('day-8')" class="text-gray-400 hover:text-gray-600">
+                                                <i data-lucide="x" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="popover-content">
+                                        <div class="topic-item">
+                                            <div class="flex items-start justify-between gap-2 mb-2">
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="flex items-center gap-2 mb-1.5">
+                                                        <i data-lucide="book-open" class="w-3.5 h-3.5 text-gray-400"></i>
+                                                        <p class="font-medium text-sm">Acids and Bases</p>
+                                                    </div>
+                                                    <div class="flex items-center gap-2 flex-wrap ml-5">
+                                                        <span class="text-xs text-gray-500">Sep 8 - Sep 8, 2025</span>
+                                                        <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">Start</span>
+                                                        <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">End</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex gap-1">
+                                                    <button class="p-1.5 hover:bg-gray-100 rounded" title="Edit schedule">
+                                                        <i data-lucide="edit" class="w-3.5 h-3.5 text-gray-600"></i>
+                                                    </button>
+                                                    <button class="p-1.5 hover:bg-red-50 rounded" title="Delete from schedule">
+                                                        <i data-lucide="trash-2" class="w-3.5 h-3.5 text-red-600"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="topic-item">
+                                            <div class="flex items-start justify-between gap-2 mb-2">
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="flex items-center gap-2 mb-1.5">
+                                                        <i data-lucide="book-open" class="w-3.5 h-3.5 text-gray-400"></i>
+                                                        <p class="font-medium text-sm">Salts and Their Properties</p>
+                                                    </div>
+                                                    <div class="flex items-center gap-2 flex-wrap ml-5">
+                                                        <span class="text-xs text-gray-500">Sep 8 - Sep 8, 2025</span>
+                                                        <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">Start</span>
+                                                        <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">End</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex gap-1">
+                                                    <button class="p-1.5 hover:bg-gray-100 rounded" title="Edit schedule">
+                                                        <i data-lucide="edit" class="w-3.5 h-3.5 text-gray-600"></i>
+                                                    </button>
+                                                    <button class="p-1.5 hover:bg-red-50 rounded" title="Delete from schedule">
+                                                        <i data-lucide="trash-2" class="w-3.5 h-3.5 text-red-600"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tuesday (Sep 9) - Exam Period -->
+                            <div class="calendar-day bg-red-50">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">9</div>
+                                <div class="text-xs font-medium text-red-800 mt-2">Term 1 Exam Starts</div>
+                            </div>
+                            
+                            <!-- Wednesday (Sep 10) - Holiday -->
+                            <div class="calendar-day bg-yellow-50">
+                                <div class="text-xs text-gray-600 mb-1 font-medium">10</div>
+                                <div class="text-xs font-medium text-yellow-800 mt-2">Holiday</div>
+                            </div>
+                            
+                            <!-- More days... -->
+                            <div class="calendar-day">
+                                <div class="text-xs text-gray-600 mb-1">11</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="text-xs text-gray-600 mb-1">12</div>
+                            </div>
+                            <div class="calendar-day bg-gray-50">
+                                <div class="text-xs text-gray-400 mb-1">13</div>
+                            </div>
+                            <div class="calendar-day bg-gray-50">
+                                <div class="text-xs text-gray-400 mb-1">14</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Date Topics List (Below Calendar) -->
+                <div class="mt-6 bg-white rounded-lg card-shadow p-4">
+                    <h4 class="font-semibold mb-3 text-gray-900">Topics on September 1, 2025</h4>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-3 border rounded-lg hover:bg-gray-50">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="book-open" class="w-4 h-4 text-gray-400"></i>
+                                    <p class="font-medium">Introduction to Chemistry</p>
+                                    <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">Start</span>
+                                    <span class="px-2 py-0.5 text-xs border border-gray-300 rounded">End</span>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">
+                                    Sep 1 - Sep 1, 2025 • 1 day
+                                </p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="p-2 hover:bg-gray-100 rounded" title="Edit">
+                                    <i data-lucide="edit" class="w-4 h-4 text-gray-600"></i>
+                                </button>
+                                <button class="p-2 hover:bg-red-50 rounded" title="Delete">
+                                    <i data-lucide="trash-2" class="w-4 h-4 text-red-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="info" class="w-5 h-5 text-blue-600 mt-0.5"></i>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-blue-900 mb-2">Interactive Calendar Features</h4>
+                            <ul class="text-sm text-blue-800 space-y-1">
+                                <li>• <strong>Hover</strong> over blue topic indicators to see topic title and date range in a tooltip</li>
+                                <li>• <strong>Click</strong> on blue topic indicators to open a popover with all topics for that day</li>
+                                <li>• <strong>Edit</strong> or <strong>Delete</strong> topics directly from the popover</li>
+                                <li>• Days with scheduled topics have a light blue background</li>
+                                <li>• Multiple topics on the same day show multiple blue bars</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        let activePopover = null;
+        
+        function showPopover(dayId) {
+            // Hide previous popover
+            if (activePopover) {
+                document.getElementById('popover-' + activePopover).classList.remove('active');
+            }
+            
+            // Show new popover
+            const popover = document.getElementById('popover-' + dayId);
+            if (popover) {
+                popover.classList.add('active');
+                activePopover = dayId;
+            }
+        }
+        
+        function hidePopover(dayId) {
+            const popover = document.getElementById('popover-' + dayId);
+            if (popover) {
+                popover.classList.remove('active');
+                if (activePopover === dayId) {
+                    activePopover = null;
+                }
+            }
+        }
+        
+        function showTooltip(event, title, dateRange) {
+            // Tooltip is shown via CSS on hover
+        }
+        
+        // Close popover when clicking outside
+        document.addEventListener('click', function(event) {
+            if (activePopover && !event.target.closest('.popover') && !event.target.closest('.topic-indicator')) {
+                hidePopover(activePopover);
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - Subject Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .status-incomplete { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .status-complete { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .status-published { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .version-badge { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Responsive Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Logo/Brand -->
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">Platform Teacher</p>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <span>Subject Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            <span>Question Bank</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                            <span>AI Training</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="settings" class="w-5 h-5"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Dr. Sarah Math</p>
+                        <p class="text-xs text-gray-500">Platform Teacher</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">Mathematics - Class 9-10</h1>
+                            <p class="text-sm text-gray-600">Subject Management • CBSE Board</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Last Saved</p>
+                            <p class="text-sm font-medium">2 minutes ago</p>
+                        </div>
+                        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Save Subject
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-auto">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Subject Overview -->
+                    <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-lg font-semibold text-gray-900">Subject Overview</h2>
+                                <p class="text-sm text-gray-600">Manage lessons, topics, and concepts for Mathematics</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-blue-600">24</p>
+                                    <p class="text-sm text-gray-500">Lessons</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-green-600">156</p>
+                                    <p class="text-sm text-gray-500">Topics</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-purple-600">312</p>
+                                    <p class="text-sm text-gray-500">Concepts</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Complete</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Ready to Publish</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Version Control Active</span>
+                        </div>
+                    </div>
+
+                    <!-- Management Tabs -->
+                    <div class="bg-white rounded-lg card-shadow mb-6">
+                        <div class="border-b border-gray-200">
+                            <nav class="flex space-x-8 px-6">
+                                <button class="py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium">
+                                    Lessons
+                                </button>
+                                <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                    Topics
+                                </button>
+                                <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                    Concepts
+                                </button>
+                                <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                    Question Bank
+                                </button>
+                                <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                    Textbook Upload
+                                </button>
+                                <button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                                    Content Validation
+                                </button>
+                            </nav>
+                        </div>
+                        
+                        <div class="p-6">
+                            <!-- Lessons Section -->
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-semibold text-gray-900">Lessons</h3>
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    Add Lesson
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <!-- Lesson 1: Algebra -->
+                                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="book-open" class="w-5 h-5 text-blue-600"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-900">Lesson 1: Algebra</h4>
+                                                <p class="text-sm text-gray-600">Order: 1 • 8 Topics • 24 Concepts</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Complete</span>
+                                            <span class="px-2 py-1 version-badge text-white text-xs rounded-full">v2</span>
+                                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Topics in this lesson -->
+                                    <div class="ml-12 space-y-3">
+                                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                                    <i data-lucide="target" class="w-4 h-4 text-green-600"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium text-gray-900">Linear Equations</p>
+                                                    <p class="text-sm text-gray-600">4 Concepts • Order: 1</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Complete</span>
+                                                <span class="px-2 py-1 version-badge text-white text-xs rounded-full">v3</span>
+                                                <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                                    <i data-lucide="target" class="w-4 h-4 text-green-600"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium text-gray-900">Quadratic Equations</p>
+                                                    <p class="text-sm text-gray-600">6 Concepts • Order: 2</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Complete</span>
+                                                <span class="px-2 py-1 version-badge text-white text-xs rounded-full">v1</span>
+                                                <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Lesson 2: Geometry -->
+                                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="triangle" class="w-5 h-5 text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-900">Lesson 2: Geometry</h4>
+                                                <p class="text-sm text-gray-600">Order: 2 • 6 Topics • 18 Concepts</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Complete</span>
+                                            <span class="px-2 py-1 version-badge text-white text-xs rounded-full">v1</span>
+                                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Lesson 3: Trigonometry (InComplete) -->
+                                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                                <i data-lucide="calculator" class="w-5 h-5 text-orange-600"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-900">Lesson 3: Trigonometry</h4>
+                                                <p class="text-sm text-gray-600">Order: 3 • 4 Topics • 12 Concepts</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">InComplete</span>
+                                            <span class="px-2 py-1 version-badge text-white text-xs rounded-full">v1</span>
+                                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editor Panel -->
+                    <div class="bg-white rounded-lg card-shadow">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="text-lg font-semibold text-gray-900">Lesson, Topic, Concept Editor</h3>
+                            <p class="text-sm text-gray-600">Edit lesson, topic, or concept details</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <!-- Editor Form -->
+                                <div>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                                            <input type="text" value="Linear Equations" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                            <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">Understanding and solving linear equations in one variable with real-world applications.</textarea>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Order Number</label>
+                                            <input type="number" value="1" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Content Type</label>
+                                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                <option value="lesson">Lesson</option>
+                                                <option value="topic">Topic</option>
+                                                <option value="concept">Concept</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                <option value="incomplete">InComplete</option>
+                                                <option value="complete">Complete</option>
+                                                <option value="published">Published</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Information & Actions -->
+                                <div>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-700 mb-2">Information</h4>
+                                            <div class="bg-gray-50 rounded-lg p-4">
+                                                <div class="flex justify-between items-center mb-2">
+                                                    <span class="text-sm text-gray-600">Current Version:</span>
+                                                    <span class="px-2 py-1 version-badge text-white text-xs rounded-full">v3</span>
+                                                </div>
+                                                <div class="flex justify-between items-center mb-2">
+                                                    <span class="text-sm text-gray-600">Status:</span>
+                                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Complete</span>
+                                                </div>
+                                                <div class="flex justify-between items-center mb-2">
+                                                    <span class="text-sm text-gray-600">Last Updated:</span>
+                                                    <span class="text-sm font-medium">1 hour ago</span>
+                                                </div>
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-sm text-gray-600">Updated By:</span>
+                                                    <span class="text-sm font-medium">Dr. Sarah Math</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-700 mb-2">Actions</h4>
+                                            <div class="space-y-2">
+                                                <button class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                                    Save Changes
+                                                </button>
+                                                <button class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                                    Add Sub-Item
+                                                </button>
+                                                <button class="w-full px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                                    Duplicate
+                                                </button>
+                                                <button class="w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                                    Mark Complete
+                                                </button>
+                                                <button class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="upload" class="w-4 h-4"></i>
+                                                    Upload Textbook
+                                                </button>
+                                                <button class="w-full px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="check-square" class="w-4 h-4"></i>
+                                                    Validate Content
+                                                </button>
+                                                <button class="w-full px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center justify-center gap-2">
+                                                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                                    Publish Subject
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

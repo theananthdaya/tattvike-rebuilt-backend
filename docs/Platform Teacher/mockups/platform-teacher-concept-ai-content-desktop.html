@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - Concept AI Content View (Desktop)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .placeholder-image { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Responsive Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Logo/Brand -->
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">Platform Teacher</p>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <span>Subject Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            <span>Question Bank</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                            <span>AI Training</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Dr. Sarah Math</p>
+                        <p class="text-xs text-gray-500">Platform Teacher</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">Linear Equations</h1>
+                            <p class="text-sm text-gray-600">Concept AI Content • Algebra • Lesson 1</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            Regenerate Content
+                        </button>
+                        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                            Approve Content
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <!-- AI Content Overview -->
+                    <div class="bg-white rounded-lg card-shadow p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-semibold text-gray-900">AI-Generated Content</h2>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Generated</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">v1.0</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                <p class="text-2xl font-bold text-blue-600">2</p>
+                                <p class="text-sm text-gray-600">Explanations</p>
+                            </div>
+                            <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                <p class="text-2xl font-bold text-purple-600">2</p>
+                                <p class="text-sm text-gray-600">Examples</p>
+                            </div>
+                            <div class="text-center p-4 bg-orange-50 rounded-lg">
+                                <p class="text-2xl font-bold text-orange-600">5</p>
+                                <p class="text-sm text-gray-600">Assessment Questions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explanations Section -->
+                    <div class="bg-white rounded-lg card-shadow">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                                    <i data-lucide="lightbulb" class="w-5 h-5 text-yellow-600"></i>
+                                    Explanations
+                                </h2>
+                                <button class="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    Regenerate All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Explanation 1 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Explanation 1</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed">
+                                    Linear equations are mathematical expressions that represent a straight line when graphed. 
+                                    They follow the general form y = mx + b, where m represents the slope and b represents the y-intercept. 
+                                    In a linear equation, the highest power of the variable is 1, making it a first-degree equation. 
+                                    These equations are fundamental in algebra and are used to model relationships between two variables 
+                                    that change at a constant rate.
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Explanation Image 1</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Explanation 2 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Explanation 2</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed">
+                                    Solving linear equations involves isolating the variable on one side of the equation. 
+                                    This is typically done using inverse operations such as addition, subtraction, multiplication, 
+                                    and division. The goal is to find the value of the variable that makes the equation true. 
+                                    For example, in the equation 2x + 3 = 11, we subtract 3 from both sides to get 2x = 8, 
+                                    then divide by 2 to find x = 4. This process demonstrates the balance principle of equations, 
+                                    where operations performed on one side must be performed on the other side as well.
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Explanation Image 2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Examples Section -->
+                    <div class="bg-white rounded-lg card-shadow">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-purple-600"></i>
+                                    Examples
+                                </h2>
+                                <button class="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    Regenerate All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Example 1 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Example 1</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed">
+                                    <strong>Example:</strong> Solve the equation 3x - 7 = 14<br><br>
+                                    <strong>Solution:</strong><br>
+                                    Step 1: Add 7 to both sides: 3x - 7 + 7 = 14 + 7<br>
+                                    Step 2: Simplify: 3x = 21<br>
+                                    Step 3: Divide both sides by 3: x = 7<br><br>
+                                    Therefore, the solution is x = 7. We can verify this by substituting back into the original equation: 
+                                    3(7) - 7 = 21 - 7 = 14, which confirms our answer is correct.
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Example Image 1</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example 2 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Example 2</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed">
+                                    <strong>Example:</strong> A store sells apples for $2 per pound. If you have $15, how many pounds can you buy?<br><br>
+                                    <strong>Solution:</strong><br>
+                                    Let x represent the number of pounds of apples.<br>
+                                    The equation is: 2x = 15<br>
+                                    Step 1: Divide both sides by 2: x = 7.5<br><br>
+                                    Therefore, you can buy 7.5 pounds of apples with $15. This real-world application demonstrates 
+                                    how linear equations model practical situations involving proportional relationships.
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Example Image 2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assessment Questions Section -->
+                    <div class="bg-white rounded-lg card-shadow">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                                    <i data-lucide="help-circle" class="w-5 h-5 text-orange-600"></i>
+                                    Assessment Questions
+                                </h2>
+                                <button class="text-sm text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    Regenerate All
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Question 1 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Question 1</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed font-medium">
+                                    Solve for x: 5x + 12 = 32
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Question Image 1</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Question 2 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Question 2</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed font-medium">
+                                    If 2x - 8 = 10, what is the value of x?
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Question Image 2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Question 3 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Question 3</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed font-medium">
+                                    A rectangle has a length that is 3 more than twice its width. If the perimeter is 30 units, find the width.
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Question Image 3</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Question 4 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Question 4</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed font-medium">
+                                    Solve the equation: 4(x - 3) = 20
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Question Image 4</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Question 5 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-sm font-medium text-gray-700">Question 5</span>
+                                    <button class="text-xs text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                                <p class="text-gray-700 mb-4 leading-relaxed font-medium">
+                                    The sum of three consecutive integers is 45. Find the three integers.
+                                </p>
+                                <div class="mt-4">
+                                    <div class="placeholder-image w-full h-48 rounded-lg flex items-center justify-center">
+                                        <div class="text-center text-gray-500">
+                                            <i data-lucide="image" class="w-12 h-12 mx-auto mb-2"></i>
+                                            <p class="text-sm">Question Image 5</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="bg-white rounded-lg card-shadow p-6">
+                        <div class="flex items-center justify-end gap-3">
+                            <button class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                Cancel
+                            </button>
+                            <button class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                Save Changes
+                            </button>
+                            <button class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                                Approve & Publish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+
+

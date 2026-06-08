@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Teacher - AI Training (Desktop)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Responsive Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Logo/Brand -->
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">Platform Teacher</p>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <span>Subject Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                            <span>Question Bank</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg">
+                            <i data-lucide="brain" class="w-5 h-5"></i>
+                            <span>AI Training</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Dr. Sarah Math</p>
+                        <p class="text-xs text-gray-500">Platform Teacher</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">AI Training & Review</h1>
+                        <p class="text-sm text-gray-600 mt-1">Review AI explanations and improve model responses</p>
+                    </div>
+                    <button class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 flex items-center gap-2">
+                        <i data-lucide="brain" class="w-4 h-4"></i>
+                        Start Review Session
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content Area -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                <div class="max-w-7xl mx-auto space-y-6">
+                    <!-- Overview Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">AI Responses</p>
+                                    <p class="text-2xl font-bold text-gray-900">2,456</p>
+                                </div>
+                                <div class="p-3 bg-orange-100 rounded-lg">
+                                    <i data-lucide="brain" class="w-6 h-6 text-orange-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Reviewed</p>
+                                    <p class="text-2xl font-bold text-gray-900">1,842</p>
+                                </div>
+                                <div class="p-3 bg-green-100 rounded-lg">
+                                    <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Needs Review</p>
+                                    <p class="text-2xl font-bold text-gray-900">15</p>
+                                </div>
+                                <div class="p-3 bg-red-100 rounded-lg">
+                                    <i data-lucide="alert-circle" class="w-6 h-6 text-red-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Accuracy Score</p>
+                                    <p class="text-2xl font-bold text-gray-900">87%</p>
+                                </div>
+                                <div class="p-3 bg-blue-100 rounded-lg">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="bg-white rounded-lg card-shadow">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h2 class="text-lg font-semibold text-gray-900">AI Response Review</h2>
+                                    <p class="text-sm text-gray-600 mt-1">Review and provide feedback on AI-generated responses</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                        <option>All Responses</option>
+                                        <option>Pending Review</option>
+                                        <option>Approved</option>
+                                        <option>Rejected</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <!-- Review Item 1 -->
+                            <div class="border border-gray-200 rounded-lg p-5 mb-4">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Needs Review</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Concept Explanation</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gray-900 mb-1">Linear Equations - Explanation</h3>
+                                        <p class="text-sm text-gray-600">Subject: Mathematics • Topic: Algebra • Concept: Linear Equations</p>
+                                    </div>
+                                    <div class="text-xs text-gray-500">2 hours ago</div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        <strong>AI Response:</strong><br>
+                                        Linear equations are mathematical expressions that represent a straight line when graphed. 
+                                        They follow the general form y = mx + b, where m represents the slope and b represents the y-intercept...
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm flex items-center gap-2">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                        Approve
+                                    </button>
+                                    <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm flex items-center gap-2">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                        Reject
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm flex items-center gap-2">
+                                        <i data-lucide="edit" class="w-4 h-4"></i>
+                                        Edit
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm flex items-center gap-2">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                        View Full
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Review Item 2 -->
+                            <div class="border border-gray-200 rounded-lg p-5 mb-4">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Approved</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Assessment Feedback</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gray-900 mb-1">Quadratic Equations - Assessment</h3>
+                                        <p class="text-sm text-gray-600">Subject: Mathematics • Topic: Algebra • Concept: Quadratic Equations</p>
+                                    </div>
+                                    <div class="text-xs text-gray-500">1 day ago</div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        <strong>AI Response:</strong><br>
+                                        Your answer shows good understanding of the quadratic formula. However, remember to check your work by 
+                                        substituting the solutions back into the original equation...
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm flex items-center gap-2">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                        View Full
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm flex items-center gap-2">
+                                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                        Re-review
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Review Item 3 -->
+                            <div class="border border-gray-200 rounded-lg p-5">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Needs Review</span>
+                                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded-full">Student Query Response</span>
+                                        </div>
+                                        <h3 class="font-semibold text-gray-900 mb-1">Student Question: "How do I solve this?"</h3>
+                                        <p class="text-sm text-gray-600">Subject: Mathematics • Topic: Geometry • Concept: Triangles</p>
+                                    </div>
+                                    <div class="text-xs text-gray-500">3 hours ago</div>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                    <p class="text-sm text-gray-700 leading-relaxed">
+                                        <strong>Student Question:</strong> "I'm confused about how to find the area of a triangle. Can you help?"<br><br>
+                                        <strong>AI Response:</strong><br>
+                                        To find the area of a triangle, you use the formula: Area = (1/2) × base × height...
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm flex items-center gap-2">
+                                        <i data-lucide="check" class="w-4 h-4"></i>
+                                        Approve
+                                    </button>
+                                    <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm flex items-center gap-2">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                        Reject
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm flex items-center gap-2">
+                                        <i data-lucide="edit" class="w-4 h-4"></i>
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="p-2 bg-blue-100 rounded-lg">
+                                    <i data-lucide="message-square" class="w-5 h-5 text-blue-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Response Review</h3>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Review AI-generated explanations for concepts, practice questions, and student queries to ensure accuracy and clarity.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="p-2 bg-green-100 rounded-lg">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Assessment Feedback</h3>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Review and refine AI assessment feedback for practice tests and exam preparations to improve learning outcomes.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-lg card-shadow p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="p-2 bg-orange-100 rounded-lg">
+                                    <i data-lucide="trending-up" class="w-5 h-5 text-orange-600"></i>
+                                </div>
+                                <h3 class="font-semibold text-gray-900">Training Data</h3>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                Analyze student interactions and expert feedback to continuously improve AI model performance and accuracy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+
+

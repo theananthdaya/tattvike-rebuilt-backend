@@ -1,0 +1,190 @@
+/**
+ * Global styles and design tokens.
+ * Branding, theme, and reusable utilities live here so changes can be made
+ * in one place. Tailwind theme in tailwind.config.ts references these variables.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Semantic theme (shadcn) */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.75rem;
+
+    /* Brand: logo, hero gradient, meta theme-color. Single source for rebranding. */
+    --brand-primary: 217 91% 60%;
+    --brand-primary-dark: 224 76% 31%;
+    --brand-gradient-start: 221 83% 53%;
+    --brand-gradient-end: 271 91% 65%;
+    --brand-accent-cyan: 187 100% 50%;
+    --brand-accent-purple: 271 91% 65%;
+    /* Darker gradient for full-screen splash */
+    --brand-gradient-dark-start: 224 76% 31%;
+    --brand-gradient-dark-mid: 224 70% 35%;
+    --brand-gradient-dark-end: 271 70% 40%;
+
+    /* Status (lesson/card states) – editable here for theming/dark mode */
+    --status-planned: 220 14% 96%;
+    --status-taught: 160 84% 89%;
+    --status-revision: 48 96% 89%;
+    --status-practice: 214 100% 95%;
+    --status-exam: 0 96% 90%;
+
+    /* Sidebar (shadcn sidebar component) */
+    --sidebar: 210 40% 98%;
+    --sidebar-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-ring: 221.2 83.2% 53.3%;
+
+    /* Typography – single source for font stack */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Chart colors (for ChartContainer – use in JS as theme.light / theme.dark) */
+    --chart-1: 271 91% 65%;
+    --chart-2: 215.4 16.3% 46.9%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+
+    --sidebar: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-ring: 224.3 76.3% 48%;
+
+    --status-planned: 217.2 32.6% 17.5%;
+    --status-taught: 160 84% 30%;
+    --status-revision: 48 96% 35%;
+    --status-practice: 214 100% 30%;
+    --status-exam: 0 96% 35%;
+
+    --chart-1: 271 91% 70%;
+    --chart-2: 215 20% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /** Hero / header brand gradient. Use for page headers and brand strips. */
+  .brand-gradient {
+    background-image: linear-gradient(
+      to right,
+      hsl(var(--brand-gradient-start)),
+      hsl(var(--brand-gradient-end))
+    );
+    color: white;
+  }
+
+  /** Full-cover brand gradient (e.g. splash screen). */
+  .brand-gradient-cover {
+    background-image: linear-gradient(
+      to bottom right,
+      hsl(var(--brand-gradient-dark-start)),
+      hsl(var(--brand-gradient-dark-mid)),
+      hsl(var(--brand-gradient-dark-end))
+    );
+    color: white;
+  }
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}

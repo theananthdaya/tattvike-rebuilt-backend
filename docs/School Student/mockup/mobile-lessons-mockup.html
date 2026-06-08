@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Lessons Page - Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .progress-bar { background: linear-gradient(90deg, #10b981 0%, #059669 100%); }
+        .lesson-card { transition: all 0.2s ease-in-out; }
+        .lesson-card:active { transform: scale(0.98); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Section -->
+    <div class="gradient-bg text-white p-6 rounded-b-3xl mb-6">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <button class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <h1 class="text-xl font-bold">Mathematics</h1>
+                    <p class="text-blue-100 text-sm">Class 10 - CBSE</p>
+                </div>
+            </div>
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </div>
+        </div>
+        
+        <!-- Subject Progress Summary -->
+        <div class="flex gap-4 mt-4">
+            <div class="flex-1 bg-white/20 rounded-lg p-3">
+                <div class="text-xs text-blue-100 mb-1">Overall Progress</div>
+                <div class="text-xl font-bold">86%</div>
+            </div>
+            <div class="flex-1 bg-white/20 rounded-lg p-3">
+                <div class="text-xs text-blue-100 mb-1">Lessons</div>
+                <div class="text-xl font-bold">3/5</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lessons List -->
+    <div class="px-4 pb-24">
+        <!-- Section Header -->
+        <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="book-open" class="w-5 h-5 text-gray-600"></i>
+            <h2 class="text-lg font-semibold text-gray-900">Lessons</h2>
+        </div>
+
+        <!-- Lesson 1: Algebra -->
+        <div class="lesson-card bg-white rounded-2xl p-6 mb-4 card-shadow border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="function" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Algebra</h3>
+                        <p class="text-sm text-gray-500">Linear Equations & Inequalities</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold text-blue-600">100%</div>
+                    <div class="text-xs text-gray-500">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-600">Topics Progress</span>
+                    <span class="text-gray-900 font-medium">4/4 topics</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="progress-bar h-3 rounded-full" style="width: 100%"></div>
+                </div>
+            </div>
+            
+            <!-- Topic Summary -->
+            <div class="flex gap-4 mb-4 text-xs">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="book" class="w-3 h-3 text-blue-600"></i>
+                    <span class="text-gray-600">Taught</span>
+                    <span class="text-blue-600 font-medium">4/4</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3 h-3 text-orange-500"></i>
+                    <span class="text-gray-600">Revised</span>
+                    <span class="text-orange-500 font-medium">4/4</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="check-circle" class="w-3 h-3 text-green-600"></i>
+                    <span class="text-gray-600">Done</span>
+                    <span class="text-green-600 font-medium">4/4</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-blue-600 text-white py-4 px-4 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-colors">
+                Review & Practice
+            </button>
+        </div>
+
+        <!-- Lesson 2: Geometry -->
+        <div class="lesson-card bg-white rounded-2xl p-6 mb-4 card-shadow border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="triangle" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Geometry</h3>
+                        <p class="text-sm text-gray-500">Triangles & Circles</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold text-blue-600">75%</div>
+                    <div class="text-xs text-gray-500">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-600">Topics Progress</span>
+                    <span class="text-gray-900 font-medium">3/4 topics</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="progress-bar h-3 rounded-full" style="width: 75%"></div>
+                </div>
+            </div>
+            
+            <!-- Topic Summary -->
+            <div class="flex gap-4 mb-4 text-xs">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="book" class="w-3 h-3 text-blue-600"></i>
+                    <span class="text-gray-600">Taught</span>
+                    <span class="text-blue-600 font-medium">4/4</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3 h-3 text-orange-500"></i>
+                    <span class="text-gray-600">Revised</span>
+                    <span class="text-orange-500 font-medium">3/4</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="check-circle" class="w-3 h-3 text-green-600"></i>
+                    <span class="text-gray-600">Done</span>
+                    <span class="text-green-600 font-medium">2/3</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-blue-600 text-white py-4 px-4 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-colors">
+                Continue Learning
+            </button>
+        </div>
+
+        <!-- Lesson 3: Trigonometry -->
+        <div class="lesson-card bg-white rounded-2xl p-6 mb-4 card-shadow border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="calculator" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Trigonometry</h3>
+                        <p class="text-sm text-gray-500">Sine, Cosine & Tangent</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold text-blue-600">50%</div>
+                    <div class="text-xs text-gray-500">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-600">Topics Progress</span>
+                    <span class="text-gray-900 font-medium">2/4 topics</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="progress-bar h-3 rounded-full" style="width: 50%"></div>
+                </div>
+            </div>
+            
+            <!-- Topic Summary -->
+            <div class="flex gap-4 mb-4 text-xs">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="book" class="w-3 h-3 text-blue-600"></i>
+                    <span class="text-gray-600">Taught</span>
+                    <span class="text-blue-600 font-medium">4/4</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3 h-3 text-orange-500"></i>
+                    <span class="text-gray-600">Revised</span>
+                    <span class="text-orange-500 font-medium">2/4</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="check-circle" class="w-3 h-3 text-green-600"></i>
+                    <span class="text-gray-600">Done</span>
+                    <span class="text-green-600 font-medium">1/2</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-blue-600 text-white py-4 px-4 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-colors">
+                Continue Learning
+            </button>
+        </div>
+
+        <!-- Lesson 4: Statistics -->
+        <div class="lesson-card bg-white rounded-2xl p-6 mb-4 card-shadow border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Statistics</h3>
+                        <p class="text-sm text-gray-500">Mean, Median & Mode</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold text-blue-600">0%</div>
+                    <div class="text-xs text-gray-500">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-600">Topics Progress</span>
+                    <span class="text-gray-900 font-medium">0/3 topics</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="progress-bar h-3 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Topic Summary -->
+            <div class="flex gap-4 mb-4 text-xs">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="book" class="w-3 h-3 text-blue-600"></i>
+                    <span class="text-gray-600">Taught</span>
+                    <span class="text-blue-600 font-medium">0/3</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3 h-3 text-orange-500"></i>
+                    <span class="text-gray-600">Revised</span>
+                    <span class="text-orange-500 font-medium">0/0</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="check-circle" class="w-3 h-3 text-green-600"></i>
+                    <span class="text-gray-600">Done</span>
+                    <span class="text-green-600 font-medium">0/0</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-gray-300 text-gray-500 py-4 px-4 rounded-xl font-semibold text-sm cursor-not-allowed">
+                Not Started
+            </button>
+        </div>
+
+        <!-- Lesson 5: Probability -->
+        <div class="lesson-card bg-white rounded-2xl p-6 mb-4 card-shadow border border-gray-100">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <i data-lucide="dice-6" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">Probability</h3>
+                        <p class="text-sm text-gray-500">Events & Outcomes</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-2xl font-bold text-blue-600">0%</div>
+                    <div class="text-xs text-gray-500">Complete</div>
+                </div>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-gray-600">Topics Progress</span>
+                    <span class="text-gray-900 font-medium">0/2 topics</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="progress-bar h-3 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Topic Summary -->
+            <div class="flex gap-4 mb-4 text-xs">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="book" class="w-3 h-3 text-blue-600"></i>
+                    <span class="text-gray-600">Taught</span>
+                    <span class="text-blue-600 font-medium">0/2</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3 h-3 text-orange-500"></i>
+                    <span class="text-gray-600">Revised</span>
+                    <span class="text-orange-500 font-medium">0/0</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <i data-lucide="check-circle" class="w-3 h-3 text-green-600"></i>
+                    <span class="text-gray-600">Done</span>
+                    <span class="text-green-600 font-medium">0/0</span>
+                </div>
+            </div>
+            
+            <button class="w-full bg-gray-300 text-gray-500 py-4 px-4 rounded-xl font-semibold text-sm cursor-not-allowed">
+                Not Started
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-2 py-2 shadow-lg">
+        <div class="flex justify-around items-center">
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100">
+                <i data-lucide="home" class="w-5 h-5 mb-1"></i>
+                <span>Home</span>
+            </button>
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg bg-blue-600 text-white">
+                <i data-lucide="book-open" class="w-5 h-5 mb-1"></i>
+                <span>Subjects</span>
+            </button>
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100">
+                <i data-lucide="graduation-cap" class="w-5 h-5 mb-1"></i>
+                <span>Exams</span>
+            </button>
+            <button class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] p-2 text-xs font-medium rounded-lg text-gray-600 hover:bg-gray-100">
+                <i data-lucide="calendar" class="w-5 h-5 mb-1"></i>
+                <span>Schedule</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html> 

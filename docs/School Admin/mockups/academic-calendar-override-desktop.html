@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Admin - Academic Calendar Override - Desktop Mockup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Desktop Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+            <div class="p-6 border-b border-gray-200">
+                <h1 class="text-xl font-bold text-gray-900">Tattvik AI</h1>
+                <p class="text-sm text-gray-500">School Admin</p>
+            </div>
+            
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="home" class="w-5 h-5"></i><span>Dashboard</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg"><i data-lucide="calendar" class="w-5 h-5"></i><span>Academic Calendar</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3 px-3 py-2 text-gray-600 rounded-lg hover:bg-gray-100"><i data-lucide="users" class="w-5 h-5"></i><span>Users</span></a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Academic Calendar</h2>
+                        <p class="text-sm text-gray-500 mt-1">CBSE Grade 9 - Academic Year 2025-2026</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center gap-2">
+                            <i data-lucide="copy" class="w-5 h-5"></i>
+                            Override Calendar
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Board Template View -->
+                <div class="bg-white rounded-lg card-shadow p-6 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="info" class="w-5 h-5 text-blue-600"></i>
+                            <h3 class="text-lg font-semibold text-gray-900">Board Template (Read-Only)</h3>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Board Template</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Academic Year</p>
+                            <p class="text-base font-medium text-gray-900">2025-2026</p>
+                            <p class="text-sm text-gray-500">June 4, 2025 - March 31, 2026</p>
+                        </div>
+                        
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Exam Schedules</p>
+                            <div class="space-y-2">
+                                <div class="p-3 bg-blue-50 rounded-lg">
+                                    <span class="font-medium text-gray-900">Term 1 Exam</span>
+                                    <span class="text-sm text-gray-600 ml-2">Sept 1-15, 2025</span>
+                                </div>
+                                <div class="p-3 bg-blue-50 rounded-lg">
+                                    <span class="font-medium text-gray-900">Term 2 Exam</span>
+                                    <span class="text-sm text-gray-600 ml-2">Dec 4-20, 2025</span>
+                                </div>
+                                <div class="p-3 bg-blue-50 rounded-lg">
+                                    <span class="font-medium text-gray-900">Final Exam</span>
+                                    <span class="text-sm text-gray-600 ml-2">March 15-31, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Holidays</p>
+                            <div class="space-y-2">
+                                <div class="p-3 bg-yellow-50 rounded-lg">
+                                    <span class="font-medium text-gray-900">Summer Break</span>
+                                    <span class="text-sm text-gray-600 ml-2">May 15 - June 3, 2025</span>
+                                </div>
+                                <div class="p-3 bg-yellow-50 rounded-lg">
+                                    <span class="font-medium text-gray-900">Diwali Holidays</span>
+                                    <span class="text-sm text-gray-600 ml-2">Oct 20-27, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School Override View (Hidden until override) -->
+                <div class="bg-white rounded-lg card-shadow p-6 border-2 border-green-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+                            <h3 class="text-lg font-semibold text-gray-900">School Override (Editable)</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">School Override</span>
+                            <button class="text-red-600 hover:text-red-700 px-3 py-1 rounded text-sm font-medium flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                Revert to Board
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-sm text-gray-600">Academic Year</p>
+                                <button class="text-blue-600 hover:text-blue-700 text-sm">Edit</button>
+                            </div>
+                            <p class="text-base font-medium text-gray-900">2025-2026</p>
+                            <p class="text-sm text-gray-500">June 4, 2025 - March 31, 2026</p>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-sm text-gray-600">Exam Schedules</p>
+                                <button class="text-blue-600 hover:text-blue-700 text-sm flex items-center gap-1">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Exam
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                                    <div>
+                                        <span class="font-medium text-gray-900">Term 1 Exam</span>
+                                        <span class="text-sm text-gray-600 ml-2">Sept 1-15, 2025</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-gray-600 hover:text-gray-900"><i data-lucide="edit" class="w-4 h-4"></i></button>
+                                        <button class="text-red-600 hover:text-red-900"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-sm text-gray-600">Holidays</p>
+                                <button class="text-blue-600 hover:text-blue-700 text-sm flex items-center gap-1">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Holiday
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                                    <div>
+                                        <span class="font-medium text-gray-900">Summer Break</span>
+                                        <span class="text-sm text-gray-600 ml-2">May 15 - June 3, 2025</span>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-gray-600 hover:text-gray-900"><i data-lucide="edit" class="w-4 h-4"></i></button>
+                                        <button class="text-red-600 hover:text-red-900"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
